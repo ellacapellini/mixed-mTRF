@@ -61,19 +61,39 @@ from .kernels_pt import _build_kernel_pt
 
 
 # ------------------------------------------------------------ sufficient stats
-def prepare_suffstats(designs, ys):
-    """designs: list of (n_i x p) arrays/sparse; ys: list of (n_i,). Standardises each y.
+def prepare_suffstats(designs, ys, center_design=True):
+    """designs: list of (n_i x p) arrays/sparse; ys: list of (n_i,). Standardises (centres) each y.
+    center_design=True also centres the design columns, i.e. profiles out a free intercept per unit. WITHOUT this the
+    centred y forces a constant offset onto h0 (h0 + c at every lag): the baseline response is biased and every
+    ratio built on it (gain) is wrong, while h1 (zero-mean predictor) is unaffected.
     Returns dict with XtX (U,p,p), Xty (U,p), yty (U,), n (U,), y_scale (U,)."""
     XtX, Xty, yty, n, scale = [], [], [], [], []
     for X, y in zip(designs, ys):
         y = np.asarray(y, float)
         sd = y.std()
         ysd = (y - y.mean()) / sd
-        XtX.append(np.asarray((X.T @ X).todense()) if sp.issparse(X) else X.T @ X)
+        G = np.asarray((X.T @ X).todense()) if sp.issparse(X) else X.T @ X
+        if center_design:                                  # X_c'X_c = X'X - s s'/n ;  X_c'y = X'y  (y is zero-mean)
+            cs = np.asarray(X.sum(axis=0)).ravel()
+            G = G - np.outer(cs, cs) / len(ysd)
+        XtX.append(G)
         Xty.append(np.asarray(X.T @ ysd).ravel())
         yty.append(float(ysd @ ysd)); n.append(len(ysd)); scale.append(sd)
     return {"XtX": np.array(XtX), "Xty": np.array(Xty), "yty": np.array(yty),
             "n": np.array(n, float), "y_scale": np.array(scale)}
+
+
+def pool_by_patient(ss, patient_idx):
+    """Patient-level units: sum the sufficient statistics of every electrode of a patient (one shared TRF per patient).
+    Exact for a model where a patient's electrodes share one TRF and one noise sd (each y is standardised by the caller).
+    Returns (pooled ss with U = number of patients, patient index 0..P-1)."""
+    patient_idx = np.asarray(patient_idx, dtype="int64")
+    P = int(patient_idx.max()) + 1
+    out = {k: np.zeros((P,) + np.shape(v)[1:]) for k, v in ss.items() if k in ("XtX", "Xty", "yty", "n")}
+    for k in out:
+        np.add.at(out[k], patient_idx, ss[k])
+    out["y_scale"] = np.array([np.mean(ss["y_scale"][patient_idx == q]) for q in range(P)])
+    return out, np.arange(P)
 
 
 def loglik_from_suffstats(theta, XtX, Xty, yty, n, sigma):
@@ -94,7 +114,7 @@ class PopTRFResult:
 
 def fit_pop_trf(ss, patient_idx, taus, *, kind="matern52", hierarchy="amplitude", n_basis=10, basis_c=5.0,
                 ell0=100.0, sd0_prior=(0.5, 0.1), tau_hyper_scale=0.3, draws=1000, tune=1500, chains=4,
-                cores=None, target_accept=0.9, seed=0, jitter_rel=None, progressbar=False):
+                cores=None, target_accept=0.9, seed=0, jitter_rel=None, progressbar=False, unit_level=True):
     if hierarchy not in ("amplitude", "hyperparameter"):
         raise ValueError("hierarchy must be 'amplitude' or 'hyperparameter'")
     if kind == "raised_cosine" and hierarchy == "hyperparameter":
@@ -129,12 +149,16 @@ def fit_pop_trf(ss, patient_idx, taus, *, kind="matern52", hierarchy="amplitude"
                     Bk.append(pt.linalg.cholesky(K))
                 sd_pop.append(pt.exp(pm.Normal(f"log_sd_pop_{k}", np.log(m), 1.0)))
                 sd_pat.append(pm.HalfNormal(f"sd_pat_{k}", sigma=m))
-                sd_el.append(pm.HalfNormal(f"sd_el_{k}", sigma=m))
+                if unit_level:
+                    sd_el.append(pm.HalfNormal(f"sd_el_{k}", sigma=m))
             z_pop = pm.Normal("z_pop", 0.0, 1.0, shape=(2, D))
             z_pat = pm.Normal("z_pat", 0.0, 1.0, shape=(P, 2, D))
-            z_el = pm.Normal("z_el", 0.0, 1.0, shape=(U, 2, D))
+            if unit_level:
+                z_el = pm.Normal("z_el", 0.0, 1.0, shape=(U, 2, D))
             for k in (0, 1):
-                W = sd_pop[k] * z_pop[k][None, :] + sd_pat[k] * z_pat[patient_idx, k, :] + sd_el[k] * z_el[:, k, :]
+                W = sd_pop[k] * z_pop[k][None, :] + sd_pat[k] * z_pat[patient_idx, k, :]
+                if unit_level:
+                    W = W + sd_el[k] * z_el[:, k, :]
                 H.append(pt.dot(W, Bk[k].T))
                 Hpop.append(pt.dot(Bk[k], sd_pop[k] * z_pop[k]))
         else:
@@ -154,14 +178,19 @@ def fit_pop_trf(ss, patient_idx, taus, *, kind="matern52", hierarchy="amplitude"
                 log_sd0 = pm.Normal(f"log_sd_dev_{k}", np.log(0.5 * m), 1.0)
                 t_a_l = pm.HalfNormal(f"tau_pat_ell_{k}", tau_hyper_scale)
                 t_a_s = pm.HalfNormal(f"tau_pat_sd_{k}", tau_hyper_scale)
-                t_b_l = pm.HalfNormal(f"tau_el_ell_{k}", tau_hyper_scale)
-                t_b_s = pm.HalfNormal(f"tau_el_sd_{k}", tau_hyper_scale)
                 ra_l = pm.Normal(f"raw_pat_ell_{k}", 0.0, 1.0, shape=P)
                 ra_s = pm.Normal(f"raw_pat_sd_{k}", 0.0, 1.0, shape=P)
-                rb_l = pm.Normal(f"raw_el_ell_{k}", 0.0, 1.0, shape=U)
-                rb_s = pm.Normal(f"raw_el_sd_{k}", 0.0, 1.0, shape=U)
-                ell_i = pt.exp(log_ell0 + t_a_l * ra_l[patient_idx] + t_b_l * rb_l)      # (U,)
-                sd_i = pt.exp(log_sd0 + t_a_s * ra_s[patient_idx] + t_b_s * rb_s)        # (U,)
+                lin_l = log_ell0 + t_a_l * ra_l[patient_idx]
+                lin_s = log_sd0 + t_a_s * ra_s[patient_idx]
+                if unit_level:
+                    t_b_l = pm.HalfNormal(f"tau_el_ell_{k}", tau_hyper_scale)
+                    t_b_s = pm.HalfNormal(f"tau_el_sd_{k}", tau_hyper_scale)
+                    rb_l = pm.Normal(f"raw_el_ell_{k}", 0.0, 1.0, shape=U)
+                    rb_s = pm.Normal(f"raw_el_sd_{k}", 0.0, 1.0, shape=U)
+                    lin_l = lin_l + t_b_l * rb_l
+                    lin_s = lin_s + t_b_s * rb_s
+                ell_i = pt.exp(lin_l)                                                    # (U,)
+                sd_i = pt.exp(lin_s)                                                     # (U,)
                 pm.Deterministic(f"ell_unit_{k}", ell_i)
                 pm.Deterministic(f"sd_unit_{k}", sd_i)
                 # batched unit-scale kernel (U, L, L); sd_i applied after the Cholesky

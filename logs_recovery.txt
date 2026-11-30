@@ -1,0 +1,524 @@
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 70 total, 62 done, 8 pending
+[12:41:30] start rec_e128m_mTRF_snr0.1_seed0
+[12:42:00] start rec_e128m_mTRF_snr0.1_seed2
+[12:42:30] start rec_e128m_mTRF_snr0.1_seed3
+[12:42:32] DONE  rec_e128m_mTRF_snr0.1_seed0  (1.0 min)  finished 1/8  running 2  rough ETA 0.0 h
+[12:42:52] DONE  rec_e128m_mTRF_snr0.1_seed2  (0.9 min)  finished 2/8  running 1  rough ETA 0.0 h
+[12:43:00] start rec_e128m_mTRF_snr0.1_seed4
+[12:43:16] DONE  rec_e128m_mTRF_snr0.1_seed3  (0.8 min)  finished 3/8  running 1  rough ETA 0.0 h
+[12:43:30] start rec_e128m_mTRF_snr0.1_seed5
+[12:43:50] DONE  rec_e128m_mTRF_snr0.1_seed4  (0.8 min)  finished 4/8  running 1  rough ETA 0.0 h
+[12:44:00] start rec_e128m_mTRF_snr0.1_seed6
+[12:44:17] DONE  rec_e128m_mTRF_snr0.1_seed5  (0.8 min)  finished 5/8  running 1  rough ETA 0.0 h
+[12:44:31] start rec_e128m_mTRF_snr0.1_seed8
+[12:44:47] DONE  rec_e128m_mTRF_snr0.1_seed6  (0.8 min)  finished 6/8  running 1  rough ETA 0.0 h
+[12:45:01] start rec_e128m_mTRF_snr0.1_seed9
+[12:45:27] DONE  rec_e128m_mTRF_snr0.1_seed8  (0.9 min)  finished 7/8  running 1  rough ETA 0.0 h
+[12:45:55] DONE  rec_e128m_mTRF_snr0.1_seed9  (0.9 min)  finished 8/8  running 0  rough ETA 0.0 h
+finished in 0.07 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 35 total, 0 done, 35 pending
+[12:45:57] start rec_e128c2x3_mTRF_snr0.1_seed0
+[12:46:27] start rec_e128c2x3_A-C1_snr0.1_seed0
+[12:46:57] start rec_e128c2x3_A-C2_snr0.1_seed0
+[12:46:59] DONE  rec_e128c2x3_mTRF_snr0.1_seed0  (1.0 min)  finished 1/35  running 2  rough ETA 0.2 h
+[12:47:26] DONE  rec_e128c2x3_A-C1_snr0.1_seed0  (1.0 min)  finished 2/35  running 1  rough ETA 0.3 h
+[12:47:28] start rec_e128c2x3_BM-C1_snr0.1_seed0
+[12:47:48] DONE  rec_e128c2x3_A-C2_snr0.1_seed0  (0.8 min)  finished 3/35  running 1  rough ETA 0.3 h
+[12:47:58] start rec_e128c2x3_BM-C2_snr0.1_seed0
+[12:48:12] DONE  rec_e128c2x3_BM-C1_snr0.1_seed0  (0.7 min)  finished 4/35  running 1  rough ETA 0.2 h
+[12:48:28] start rec_e128c2x3_BSE-C1_snr0.1_seed0
+[12:48:58] start rec_e128c2x3_BSE-C2_snr0.1_seed0
+[12:49:28] DONE  rec_e128c2x3_BSE-C1_snr0.1_seed0  (1.0 min)  finished 5/35  running 2  rough ETA 0.2 h
+[12:49:28] start rec_e128c2x3_mTRF_snr0.1_seed1
+[12:49:36] DONE  rec_e128c2x3_BM-C2_snr0.1_seed0  (1.6 min)  finished 6/35  running 2  rough ETA 0.2 h
+[12:49:58] start rec_e128c2x3_A-C1_snr0.1_seed1
+[12:50:26] DONE  rec_e128c2x3_mTRF_snr0.1_seed1  (1.0 min)  finished 7/35  running 2  rough ETA 0.2 h
+[12:50:28] start rec_e128c2x3_A-C2_snr0.1_seed1
+[12:50:40] DONE  rec_e128c2x3_BSE-C2_snr0.1_seed0  (1.7 min)  finished 8/35  running 2  rough ETA 0.2 h
+[12:50:56] DONE  rec_e128c2x3_A-C1_snr0.1_seed1  (1.0 min)  finished 9/35  running 1  rough ETA 0.2 h
+[12:50:58] start rec_e128c2x3_BM-C1_snr0.1_seed1
+[12:51:22] DONE  rec_e128c2x3_A-C2_snr0.1_seed1  (0.9 min)  finished 10/35  running 1  rough ETA 0.2 h
+[12:51:28] start rec_e128c2x3_BM-C2_snr0.1_seed1
+[12:51:44] DONE  rec_e128c2x3_BM-C1_snr0.1_seed1  (0.8 min)  finished 11/35  running 1  rough ETA 0.2 h
+[12:51:58] start rec_e128c2x3_BSE-C1_snr0.1_seed1
+[12:52:29] start rec_e128c2x3_BSE-C2_snr0.1_seed1
+[12:52:53] DONE  rec_e128c2x3_BSE-C1_snr0.1_seed1  (0.9 min)  finished 12/35  running 2  rough ETA 0.1 h
+[12:52:59] DONE  rec_e128c2x3_BM-C2_snr0.1_seed1  (1.5 min)  finished 13/35  running 1  rough ETA 0.2 h
+[12:52:59] start rec_e128c2x3_mTRF_snr0.1_seed2
+[12:53:29] start rec_e128c2x3_A-C1_snr0.1_seed2
+[12:53:47] DONE  rec_e128c2x3_mTRF_snr0.1_seed2  (0.8 min)  finished 14/35  running 2  rough ETA 0.1 h
+[12:53:59] start rec_e128c2x3_A-C2_snr0.1_seed2
+[12:54:03] DONE  rec_e128c2x3_BSE-C2_snr0.1_seed1  (1.6 min)  finished 15/35  running 2  rough ETA 0.1 h
+[12:54:15] DONE  rec_e128c2x3_A-C1_snr0.1_seed2  (0.8 min)  finished 16/35  running 1  rough ETA 0.2 h
+[12:54:29] start rec_e128c2x3_BM-C1_snr0.1_seed2
+[12:54:47] DONE  rec_e128c2x3_A-C2_snr0.1_seed2  (0.8 min)  finished 17/35  running 1  rough ETA 0.2 h
+[12:54:59] start rec_e128c2x3_BM-C2_snr0.1_seed2
+[12:55:17] DONE  rec_e128c2x3_BM-C1_snr0.1_seed2  (0.8 min)  finished 18/35  running 1  rough ETA 0.1 h
+[12:55:29] start rec_e128c2x3_BSE-C1_snr0.1_seed2
+[12:55:59] start rec_e128c2x3_BSE-C2_snr0.1_seed2
+[12:56:23] DONE  rec_e128c2x3_BSE-C1_snr0.1_seed2  (0.9 min)  finished 19/35  running 2  rough ETA 0.1 h
+[12:56:29] DONE  rec_e128c2x3_BM-C2_snr0.1_seed2  (1.5 min)  finished 20/35  running 1  rough ETA 0.1 h
+[12:56:29] start rec_e128c2x3_mTRF_snr0.1_seed3
+[12:56:59] start rec_e128c2x3_A-C1_snr0.1_seed3
+[12:57:15] DONE  rec_e128c2x3_mTRF_snr0.1_seed3  (0.8 min)  finished 21/35  running 2  rough ETA 0.1 h
+[12:57:29] start rec_e128c2x3_A-C2_snr0.1_seed3
+[12:57:33] DONE  rec_e128c2x3_BSE-C2_snr0.1_seed2  (1.6 min)  finished 22/35  running 2  rough ETA 0.1 h
+[12:57:45] DONE  rec_e128c2x3_A-C1_snr0.1_seed3  (0.8 min)  finished 23/35  running 1  rough ETA 0.1 h
+[12:58:00] start rec_e128c2x3_BM-C1_snr0.1_seed3
+[12:58:14] DONE  rec_e128c2x3_A-C2_snr0.1_seed3  (0.7 min)  finished 24/35  running 1  rough ETA 0.1 h
+[12:58:30] start rec_e128c2x3_BM-C2_snr0.1_seed3
+[12:58:44] DONE  rec_e128c2x3_BM-C1_snr0.1_seed3  (0.7 min)  finished 25/35  running 1  rough ETA 0.1 h
+[12:59:00] start rec_e128c2x3_BSE-C1_snr0.1_seed3
+[12:59:30] start rec_e128c2x3_BSE-C2_snr0.1_seed3
+[12:59:44] DONE  rec_e128c2x3_BSE-C1_snr0.1_seed3  (0.7 min)  finished 26/35  running 2  rough ETA 0.1 h
+[13:00:00] start rec_e128c2x3_mTRF_snr0.1_seed4
+[13:00:02] DONE  rec_e128c2x3_BM-C2_snr0.1_seed3  (1.5 min)  finished 27/35  running 2  rough ETA 0.0 h
+[13:00:30] start rec_e128c2x3_A-C1_snr0.1_seed4
+[13:00:54] DONE  rec_e128c2x3_mTRF_snr0.1_seed4  (0.9 min)  finished 28/35  running 2  rough ETA 0.0 h
+[13:01:00] start rec_e128c2x3_A-C2_snr0.1_seed4
+[13:01:06] DONE  rec_e128c2x3_BSE-C2_snr0.1_seed3  (1.6 min)  finished 29/35  running 2  rough ETA 0.0 h
+[13:01:22] DONE  rec_e128c2x3_A-C1_snr0.1_seed4  (0.9 min)  finished 30/35  running 1  rough ETA 0.0 h
+[13:01:31] start rec_e128c2x3_BM-C1_snr0.1_seed4
+[13:01:55] DONE  rec_e128c2x3_A-C2_snr0.1_seed4  (0.9 min)  finished 31/35  running 1  rough ETA 0.0 h
+[13:02:01] start rec_e128c2x3_BM-C2_snr0.1_seed4
+[13:02:27] DONE  rec_e128c2x3_BM-C1_snr0.1_seed4  (0.9 min)  finished 32/35  running 1  rough ETA 0.0 h
+[13:02:31] start rec_e128c2x3_BSE-C1_snr0.1_seed4
+[13:03:01] start rec_e128c2x3_BSE-C2_snr0.1_seed4
+[13:03:21] DONE  rec_e128c2x3_BSE-C1_snr0.1_seed4  (0.8 min)  finished 33/35  running 2  rough ETA 0.0 h
+[13:03:35] DONE  rec_e128c2x3_BM-C2_snr0.1_seed4  (1.6 min)  finished 34/35  running 1  rough ETA 0.0 h
+[13:04:29] DONE  rec_e128c2x3_BSE-C2_snr0.1_seed4  (1.5 min)  finished 35/35  running 0  rough ETA 0.0 h
+finished in 0.31 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 105 total, 0 done, 105 pending
+[13:04:31] start rec_e128snr_mTRF_snr0.03_seed0
+[13:05:02] start rec_e128snr_mTRF_snr0.01_seed0
+[13:05:32] start rec_e128snr_mTRF_snr0.003_seed0
+[13:06:06] DONE  rec_e128snr_mTRF_snr0.03_seed0  (1.6 min)  finished 1/105  running 2  rough ETA 0.9 h
+[13:06:06] start rec_e128snr_A-C1_snr0.03_seed0
+[13:06:36] DONE  rec_e128snr_mTRF_snr0.01_seed0  (1.6 min)  finished 2/105  running 2  rough ETA 0.9 h
+[13:06:36] start rec_e128snr_A-C1_snr0.01_seed0
+[13:07:00] DONE  rec_e128snr_mTRF_snr0.003_seed0  (1.5 min)  finished 3/105  running 2  rough ETA 0.9 h
+[13:07:06] start rec_e128snr_A-C1_snr0.003_seed0
+[13:07:40] DONE  rec_e128snr_A-C1_snr0.03_seed0  (1.6 min)  finished 4/105  running 2  rough ETA 0.9 h
+[13:07:40] start rec_e128snr_A-C2_snr0.03_seed0
+[13:08:08] DONE  rec_e128snr_A-C1_snr0.01_seed0  (1.5 min)  finished 5/105  running 2  rough ETA 0.9 h
+[13:08:10] start rec_e128snr_A-C2_snr0.01_seed0
+[13:08:35] DONE  rec_e128snr_A-C1_snr0.003_seed0  (1.5 min)  finished 6/105  running 2  rough ETA 0.8 h
+[13:08:41] start rec_e128snr_A-C2_snr0.003_seed0
+[13:09:09] DONE  rec_e128snr_A-C2_snr0.03_seed0  (1.5 min)  finished 7/105  running 2  rough ETA 0.8 h
+[13:09:11] start rec_e128snr_BM-C1_snr0.03_seed0
+[13:09:41] DONE  rec_e128snr_A-C2_snr0.01_seed0  (1.5 min)  finished 8/105  running 2  rough ETA 0.8 h
+[13:09:41] start rec_e128snr_BM-C1_snr0.01_seed0
+[13:10:09] DONE  rec_e128snr_A-C2_snr0.003_seed0  (1.5 min)  finished 9/105  running 2  rough ETA 0.8 h
+[13:10:11] start rec_e128snr_BM-C1_snr0.003_seed0
+[13:10:43] DONE  rec_e128snr_BM-C1_snr0.03_seed0  (1.5 min)  finished 10/105  running 2  rough ETA 0.8 h
+[13:10:43] start rec_e128snr_BM-C2_snr0.03_seed0
+[13:11:11] DONE  rec_e128snr_BM-C1_snr0.01_seed0  (1.5 min)  finished 11/105  running 2  rough ETA 0.8 h
+[13:11:13] start rec_e128snr_BM-C2_snr0.01_seed0
+[13:11:41] DONE  rec_e128snr_BM-C1_snr0.003_seed0  (1.5 min)  finished 12/105  running 2  rough ETA 0.8 h
+[13:11:43] start rec_e128snr_BM-C2_snr0.003_seed0
+[13:12:15] DONE  rec_e128snr_BM-C2_snr0.03_seed0  (1.5 min)  finished 13/105  running 2  rough ETA 0.8 h
+[13:12:15] start rec_e128snr_BSE-C1_snr0.03_seed0
+[13:12:40] DONE  rec_e128snr_BM-C2_snr0.01_seed0  (1.4 min)  finished 14/105  running 2  rough ETA 0.8 h
+[13:12:46] start rec_e128snr_BSE-C1_snr0.01_seed0
+[13:13:08] DONE  rec_e128snr_BM-C2_snr0.003_seed0  (1.4 min)  finished 15/105  running 2  rough ETA 0.8 h
+[13:13:16] start rec_e128snr_BSE-C1_snr0.003_seed0
+[13:13:50] DONE  rec_e128snr_BSE-C1_snr0.03_seed0  (1.6 min)  finished 16/105  running 2  rough ETA 0.7 h
+[13:13:50] start rec_e128snr_BSE-C2_snr0.03_seed0
+[13:14:18] DONE  rec_e128snr_BSE-C1_snr0.01_seed0  (1.5 min)  finished 17/105  running 2  rough ETA 0.7 h
+[13:14:20] start rec_e128snr_BSE-C2_snr0.01_seed0
+[13:14:48] DONE  rec_e128snr_BSE-C1_snr0.003_seed0  (1.5 min)  finished 18/105  running 2  rough ETA 0.7 h
+[13:14:50] start rec_e128snr_BSE-C2_snr0.003_seed0
+[13:15:20] DONE  rec_e128snr_BSE-C2_snr0.03_seed0  (1.5 min)  finished 19/105  running 2  rough ETA 0.7 h
+[13:15:20] start rec_e128snr_mTRF_snr0.03_seed1
+[13:15:47] DONE  rec_e128snr_BSE-C2_snr0.01_seed0  (1.4 min)  finished 20/105  running 2  rough ETA 0.7 h
+[13:15:51] start rec_e128snr_mTRF_snr0.01_seed1
+[13:16:17] DONE  rec_e128snr_BSE-C2_snr0.003_seed0  (1.4 min)  finished 21/105  running 2  rough ETA 0.7 h
+[13:16:21] start rec_e128snr_mTRF_snr0.003_seed1
+[13:16:51] DONE  rec_e128snr_mTRF_snr0.03_seed1  (1.5 min)  finished 22/105  running 2  rough ETA 0.7 h
+[13:16:51] start rec_e128snr_A-C1_snr0.03_seed1
+[13:17:29] DONE  rec_e128snr_mTRF_snr0.01_seed1  (1.6 min)  finished 23/105  running 2  rough ETA 0.7 h
+[13:17:29] start rec_e128snr_A-C1_snr0.01_seed1
+[13:17:55] DONE  rec_e128snr_mTRF_snr0.003_seed1  (1.6 min)  finished 24/105  running 2  rough ETA 0.7 h
+[13:17:59] start rec_e128snr_A-C1_snr0.003_seed1
+[13:18:27] DONE  rec_e128snr_A-C1_snr0.03_seed1  (1.6 min)  finished 25/105  running 2  rough ETA 0.7 h
+[13:18:29] start rec_e128snr_A-C2_snr0.03_seed1
+[13:18:59] DONE  rec_e128snr_A-C1_snr0.01_seed1  (1.5 min)  finished 26/105  running 2  rough ETA 0.7 h
+[13:18:59] start rec_e128snr_A-C2_snr0.01_seed1
+[13:19:31] DONE  rec_e128snr_A-C1_snr0.003_seed1  (1.5 min)  finished 27/105  running 2  rough ETA 0.7 h
+[13:19:31] start rec_e128snr_A-C2_snr0.003_seed1
+[13:20:05] DONE  rec_e128snr_A-C2_snr0.03_seed1  (1.6 min)  finished 28/105  running 2  rough ETA 0.7 h
+[13:20:05] start rec_e128snr_BM-C1_snr0.03_seed1
+[13:20:29] DONE  rec_e128snr_A-C2_snr0.01_seed1  (1.5 min)  finished 29/105  running 2  rough ETA 0.6 h
+[13:20:35] start rec_e128snr_BM-C1_snr0.01_seed1
+[13:21:00] DONE  rec_e128snr_A-C2_snr0.003_seed1  (1.5 min)  finished 30/105  running 2  rough ETA 0.6 h
+[13:21:06] start rec_e128snr_BM-C1_snr0.003_seed1
+[13:21:42] DONE  rec_e128snr_BM-C1_snr0.03_seed1  (1.6 min)  finished 31/105  running 2  rough ETA 0.6 h
+[13:21:42] start rec_e128snr_BM-C2_snr0.03_seed1
+[13:22:10] DONE  rec_e128snr_BM-C1_snr0.01_seed1  (1.6 min)  finished 32/105  running 2  rough ETA 0.6 h
+[13:22:12] start rec_e128snr_BM-C2_snr0.01_seed1
+[13:22:40] DONE  rec_e128snr_BM-C1_snr0.003_seed1  (1.6 min)  finished 33/105  running 2  rough ETA 0.6 h
+[13:22:42] start rec_e128snr_BM-C2_snr0.003_seed1
+[13:23:16] DONE  rec_e128snr_BM-C2_snr0.03_seed1  (1.6 min)  finished 34/105  running 2  rough ETA 0.6 h
+[13:23:16] start rec_e128snr_BSE-C1_snr0.03_seed1
+[13:23:44] DONE  rec_e128snr_BM-C2_snr0.01_seed1  (1.5 min)  finished 35/105  running 2  rough ETA 0.6 h
+[13:23:46] start rec_e128snr_BSE-C1_snr0.01_seed1
+[13:24:12] DONE  rec_e128snr_BM-C2_snr0.003_seed1  (1.5 min)  finished 36/105  running 2  rough ETA 0.6 h
+[13:24:16] start rec_e128snr_BSE-C1_snr0.003_seed1
+[13:24:52] DONE  rec_e128snr_BSE-C1_snr0.03_seed1  (1.6 min)  finished 37/105  running 2  rough ETA 0.6 h
+[13:24:52] start rec_e128snr_BSE-C2_snr0.03_seed1
+[13:25:20] DONE  rec_e128snr_BSE-C1_snr0.01_seed1  (1.6 min)  finished 38/105  running 2  rough ETA 0.6 h
+[13:25:22] start rec_e128snr_BSE-C2_snr0.01_seed1
+[13:25:44] DONE  rec_e128snr_BSE-C1_snr0.003_seed1  (1.5 min)  finished 39/105  running 2  rough ETA 0.6 h
+[13:25:52] start rec_e128snr_BSE-C2_snr0.003_seed1
+[13:26:25] DONE  rec_e128snr_BSE-C2_snr0.03_seed1  (1.5 min)  finished 40/105  running 2  rough ETA 0.6 h
+[13:26:25] start rec_e128snr_mTRF_snr0.03_seed2
+[13:26:57] DONE  rec_e128snr_BSE-C2_snr0.01_seed1  (1.6 min)  finished 41/105  running 2  rough ETA 0.5 h
+[13:26:57] start rec_e128snr_mTRF_snr0.01_seed2
+[13:27:21] DONE  rec_e128snr_BSE-C2_snr0.003_seed1  (1.5 min)  finished 42/105  running 2  rough ETA 0.5 h
+[13:27:27] start rec_e128snr_mTRF_snr0.003_seed2
+[13:28:01] DONE  rec_e128snr_mTRF_snr0.03_seed2  (1.6 min)  finished 43/105  running 2  rough ETA 0.5 h
+[13:28:01] start rec_e128snr_A-C1_snr0.03_seed2
+[13:28:37] DONE  rec_e128snr_mTRF_snr0.01_seed2  (1.7 min)  finished 44/105  running 2  rough ETA 0.5 h
+[13:28:37] start rec_e128snr_A-C1_snr0.01_seed2
+[13:29:03] DONE  rec_e128snr_mTRF_snr0.003_seed2  (1.6 min)  finished 45/105  running 2  rough ETA 0.5 h
+[13:29:07] start rec_e128snr_A-C1_snr0.003_seed2
+[13:29:39] DONE  rec_e128snr_A-C1_snr0.03_seed2  (1.6 min)  finished 46/105  running 2  rough ETA 0.5 h
+[13:29:39] start rec_e128snr_A-C2_snr0.03_seed2
+[13:30:13] DONE  rec_e128snr_A-C1_snr0.01_seed2  (1.6 min)  finished 47/105  running 2  rough ETA 0.5 h
+[13:30:13] start rec_e128snr_A-C2_snr0.01_seed2
+[13:30:39] DONE  rec_e128snr_A-C1_snr0.003_seed2  (1.5 min)  finished 48/105  running 2  rough ETA 0.5 h
+[13:30:43] start rec_e128snr_A-C2_snr0.003_seed2
+[13:31:17] DONE  rec_e128snr_A-C2_snr0.03_seed2  (1.6 min)  finished 49/105  running 2  rough ETA 0.5 h
+[13:31:17] start rec_e128snr_BM-C1_snr0.03_seed2
+[13:31:48] DONE  rec_e128snr_A-C2_snr0.01_seed2  (1.6 min)  finished 50/105  running 2  rough ETA 0.5 h
+[13:31:48] start rec_e128snr_BM-C1_snr0.01_seed2
+[13:32:14] DONE  rec_e128snr_A-C2_snr0.003_seed2  (1.5 min)  finished 51/105  running 2  rough ETA 0.5 h
+[13:32:18] start rec_e128snr_BM-C1_snr0.003_seed2
+[13:32:58] DONE  rec_e128snr_BM-C1_snr0.03_seed2  (1.7 min)  finished 52/105  running 2  rough ETA 0.5 h
+[13:32:58] start rec_e128snr_BM-C2_snr0.03_seed2
+[13:33:30] DONE  rec_e128snr_BM-C1_snr0.01_seed2  (1.7 min)  finished 53/105  running 2  rough ETA 0.4 h
+[13:33:30] start rec_e128snr_BM-C2_snr0.01_seed2
+[13:33:48] DONE  rec_e128snr_BM-C1_snr0.003_seed2  (1.5 min)  finished 54/105  running 2  rough ETA 0.4 h
+[13:34:00] start rec_e128snr_BM-C2_snr0.003_seed2
+[13:34:34] DONE  rec_e128snr_BM-C2_snr0.03_seed2  (1.6 min)  finished 55/105  running 2  rough ETA 0.4 h
+[13:34:34] start rec_e128snr_BSE-C1_snr0.03_seed2
+[13:35:04] DONE  rec_e128snr_BM-C2_snr0.01_seed2  (1.6 min)  finished 56/105  running 2  rough ETA 0.4 h
+[13:35:04] start rec_e128snr_BSE-C1_snr0.01_seed2
+[13:35:38] DONE  rec_e128snr_BM-C2_snr0.003_seed2  (1.6 min)  finished 57/105  running 2  rough ETA 0.4 h
+[13:35:38] start rec_e128snr_BSE-C1_snr0.003_seed2
+[13:36:14] DONE  rec_e128snr_BSE-C1_snr0.03_seed2  (1.7 min)  finished 58/105  running 2  rough ETA 0.4 h
+[13:36:14] start rec_e128snr_BSE-C2_snr0.03_seed2
+[13:36:42] DONE  rec_e128snr_BSE-C1_snr0.01_seed2  (1.6 min)  finished 59/105  running 2  rough ETA 0.4 h
+[13:36:45] start rec_e128snr_BSE-C2_snr0.01_seed2
+[13:37:13] DONE  rec_e128snr_BSE-C1_snr0.003_seed2  (1.6 min)  finished 60/105  running 2  rough ETA 0.4 h
+[13:37:15] start rec_e128snr_BSE-C2_snr0.003_seed2
+[13:37:43] DONE  rec_e128snr_BSE-C2_snr0.03_seed2  (1.5 min)  finished 61/105  running 2  rough ETA 0.4 h
+[13:37:45] start rec_e128snr_mTRF_snr0.03_seed3
+[13:38:17] DONE  rec_e128snr_BSE-C2_snr0.01_seed2  (1.5 min)  finished 62/105  running 2  rough ETA 0.4 h
+[13:38:17] start rec_e128snr_mTRF_snr0.01_seed3
+[13:38:43] DONE  rec_e128snr_BSE-C2_snr0.003_seed2  (1.5 min)  finished 63/105  running 2  rough ETA 0.4 h
+[13:38:47] start rec_e128snr_mTRF_snr0.003_seed3
+[13:39:21] DONE  rec_e128snr_mTRF_snr0.03_seed3  (1.6 min)  finished 64/105  running 2  rough ETA 0.4 h
+[13:39:21] start rec_e128snr_A-C1_snr0.03_seed3
+[13:39:53] DONE  rec_e128snr_mTRF_snr0.01_seed3  (1.6 min)  finished 65/105  running 2  rough ETA 0.3 h
+[13:39:53] start rec_e128snr_A-C1_snr0.01_seed3
+[13:40:17] DONE  rec_e128snr_mTRF_snr0.003_seed3  (1.5 min)  finished 66/105  running 2  rough ETA 0.3 h
+[13:40:23] start rec_e128snr_A-C1_snr0.003_seed3
+[13:40:57] DONE  rec_e128snr_A-C1_snr0.03_seed3  (1.6 min)  finished 67/105  running 2  rough ETA 0.3 h
+[13:40:57] start rec_e128snr_A-C2_snr0.03_seed3
+[13:41:27] DONE  rec_e128snr_A-C1_snr0.01_seed3  (1.6 min)  finished 68/105  running 2  rough ETA 0.3 h
+[13:41:27] start rec_e128snr_A-C2_snr0.01_seed3
+[13:41:55] DONE  rec_e128snr_A-C1_snr0.003_seed3  (1.5 min)  finished 69/105  running 2  rough ETA 0.3 h
+[13:41:58] start rec_e128snr_A-C2_snr0.003_seed3
+[13:42:36] DONE  rec_e128snr_A-C2_snr0.03_seed3  (1.6 min)  finished 70/105  running 2  rough ETA 0.3 h
+[13:42:36] start rec_e128snr_BM-C1_snr0.03_seed3
+[13:43:06] DONE  rec_e128snr_A-C2_snr0.01_seed3  (1.6 min)  finished 71/105  running 2  rough ETA 0.3 h
+[13:43:06] start rec_e128snr_BM-C1_snr0.01_seed3
+[13:43:28] DONE  rec_e128snr_A-C2_snr0.003_seed3  (1.5 min)  finished 72/105  running 2  rough ETA 0.3 h
+[13:43:36] start rec_e128snr_BM-C1_snr0.003_seed3
+[13:44:12] DONE  rec_e128snr_BM-C1_snr0.03_seed3  (1.6 min)  finished 73/105  running 2  rough ETA 0.3 h
+[13:44:12] start rec_e128snr_BM-C2_snr0.03_seed3
+[13:44:42] DONE  rec_e128snr_BM-C1_snr0.01_seed3  (1.6 min)  finished 74/105  running 2  rough ETA 0.3 h
+[13:44:42] start rec_e128snr_BM-C2_snr0.01_seed3
+[13:45:06] DONE  rec_e128snr_BM-C1_snr0.003_seed3  (1.5 min)  finished 75/105  running 2  rough ETA 0.3 h
+[13:45:12] start rec_e128snr_BM-C2_snr0.003_seed3
+[13:45:48] DONE  rec_e128snr_BM-C2_snr0.03_seed3  (1.6 min)  finished 76/105  running 2  rough ETA 0.3 h
+[13:45:48] start rec_e128snr_BSE-C1_snr0.03_seed3
+[13:46:20] DONE  rec_e128snr_BM-C2_snr0.01_seed3  (1.6 min)  finished 77/105  running 2  rough ETA 0.2 h
+[13:46:20] start rec_e128snr_BSE-C1_snr0.01_seed3
+[13:46:48] DONE  rec_e128snr_BM-C2_snr0.003_seed3  (1.6 min)  finished 78/105  running 2  rough ETA 0.2 h
+[13:46:50] start rec_e128snr_BSE-C1_snr0.003_seed3
+[13:47:15] DONE  rec_e128snr_BSE-C1_snr0.03_seed3  (1.4 min)  finished 79/105  running 2  rough ETA 0.2 h
+[13:47:21] start rec_e128snr_BSE-C2_snr0.03_seed3
+[13:47:47] DONE  rec_e128snr_BSE-C1_snr0.01_seed3  (1.4 min)  finished 80/105  running 2  rough ETA 0.2 h
+[13:47:51] start rec_e128snr_BSE-C2_snr0.01_seed3
+[13:48:17] DONE  rec_e128snr_BSE-C1_snr0.003_seed3  (1.4 min)  finished 81/105  running 2  rough ETA 0.2 h
+[13:48:21] start rec_e128snr_BSE-C2_snr0.003_seed3
+[13:48:53] DONE  rec_e128snr_BSE-C2_snr0.03_seed3  (1.5 min)  finished 82/105  running 2  rough ETA 0.2 h
+[13:48:53] start rec_e128snr_mTRF_snr0.03_seed4
+[13:49:21] DONE  rec_e128snr_BSE-C2_snr0.01_seed3  (1.5 min)  finished 83/105  running 2  rough ETA 0.2 h
+[13:49:23] start rec_e128snr_mTRF_snr0.01_seed4
+[13:49:57] DONE  rec_e128snr_BSE-C2_snr0.003_seed3  (1.6 min)  finished 84/105  running 2  rough ETA 0.2 h
+[13:49:57] start rec_e128snr_mTRF_snr0.003_seed4
+[13:50:27] DONE  rec_e128snr_mTRF_snr0.03_seed4  (1.6 min)  finished 85/105  running 2  rough ETA 0.2 h
+[13:50:27] start rec_e128snr_A-C1_snr0.03_seed4
+[13:50:57] DONE  rec_e128snr_mTRF_snr0.01_seed4  (1.6 min)  finished 86/105  running 2  rough ETA 0.2 h
+[13:50:57] start rec_e128snr_A-C1_snr0.01_seed4
+[13:51:27] DONE  rec_e128snr_mTRF_snr0.003_seed4  (1.5 min)  finished 87/105  running 2  rough ETA 0.2 h
+[13:51:27] start rec_e128snr_A-C1_snr0.003_seed4
+[13:52:03] DONE  rec_e128snr_A-C1_snr0.03_seed4  (1.6 min)  finished 88/105  running 2  rough ETA 0.1 h
+[13:52:03] start rec_e128snr_A-C2_snr0.03_seed4
+[13:52:27] DONE  rec_e128snr_A-C1_snr0.01_seed4  (1.5 min)  finished 89/105  running 2  rough ETA 0.1 h
+[13:52:34] start rec_e128snr_A-C2_snr0.01_seed4
+[13:52:54] DONE  rec_e128snr_A-C1_snr0.003_seed4  (1.4 min)  finished 90/105  running 2  rough ETA 0.1 h
+[13:53:04] start rec_e128snr_A-C2_snr0.003_seed4
+[13:53:36] DONE  rec_e128snr_A-C2_snr0.03_seed4  (1.5 min)  finished 91/105  running 2  rough ETA 0.1 h
+[13:53:36] start rec_e128snr_BM-C1_snr0.03_seed4
+[13:54:08] DONE  rec_e128snr_A-C2_snr0.01_seed4  (1.6 min)  finished 92/105  running 2  rough ETA 0.1 h
+[13:54:08] start rec_e128snr_BM-C1_snr0.01_seed4
+[13:54:36] DONE  rec_e128snr_A-C2_snr0.003_seed4  (1.5 min)  finished 93/105  running 2  rough ETA 0.1 h
+[13:54:38] start rec_e128snr_BM-C1_snr0.003_seed4
+[13:55:18] DONE  rec_e128snr_BM-C1_snr0.03_seed4  (1.7 min)  finished 94/105  running 2  rough ETA 0.1 h
+[13:55:18] start rec_e128snr_BM-C2_snr0.03_seed4
+[13:55:42] DONE  rec_e128snr_BM-C1_snr0.01_seed4  (1.6 min)  finished 95/105  running 2  rough ETA 0.1 h
+[13:55:48] start rec_e128snr_BM-C2_snr0.01_seed4
+[13:56:10] DONE  rec_e128snr_BM-C1_snr0.003_seed4  (1.5 min)  finished 96/105  running 2  rough ETA 0.1 h
+[13:56:18] start rec_e128snr_BM-C2_snr0.003_seed4
+[13:56:48] DONE  rec_e128snr_BM-C2_snr0.03_seed4  (1.5 min)  finished 97/105  running 2  rough ETA 0.1 h
+[13:56:48] start rec_e128snr_BSE-C1_snr0.03_seed4
+[13:57:24] DONE  rec_e128snr_BM-C2_snr0.01_seed4  (1.6 min)  finished 98/105  running 2  rough ETA 0.1 h
+[13:57:24] start rec_e128snr_BSE-C1_snr0.01_seed4
+[13:57:59] DONE  rec_e128snr_BM-C2_snr0.003_seed4  (1.7 min)  finished 99/105  running 2  rough ETA 0.1 h
+[13:57:59] start rec_e128snr_BSE-C1_snr0.003_seed4
+[13:58:27] DONE  rec_e128snr_BSE-C1_snr0.03_seed4  (1.6 min)  finished 100/105  running 2  rough ETA 0.0 h
+[13:58:29] start rec_e128snr_BSE-C2_snr0.03_seed4
+[13:58:59] DONE  rec_e128snr_BSE-C1_snr0.01_seed4  (1.6 min)  finished 101/105  running 2  rough ETA 0.0 h
+[13:58:59] start rec_e128snr_BSE-C2_snr0.01_seed4
+[13:59:33] DONE  rec_e128snr_BSE-C1_snr0.003_seed4  (1.6 min)  finished 102/105  running 2  rough ETA 0.0 h
+[13:59:33] start rec_e128snr_BSE-C2_snr0.003_seed4
+[14:00:05] DONE  rec_e128snr_BSE-C2_snr0.03_seed4  (1.6 min)  finished 103/105  running 2  rough ETA 0.0 h
+[14:00:27] DONE  rec_e128snr_BSE-C2_snr0.01_seed4  (1.5 min)  finished 104/105  running 1  rough ETA 0.0 h
+[14:01:01] DONE  rec_e128snr_BSE-C2_snr0.003_seed4  (1.5 min)  finished 105/105  running 0  rough ETA 0.0 h
+finished in 0.94 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 60 total, 0 done, 60 pending
+[14:01:03] start reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed0
+[14:01:33] start reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed0
+[14:02:03] start reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed0
+[14:02:17] DONE  reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed0  (1.2 min)  finished 1/60  running 2  rough ETA 0.4 h
+[14:02:33] start reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed0
+[14:02:53] DONE  reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed0  (1.3 min)  finished 2/60  running 2  rough ETA 0.4 h
+[14:03:04] start reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed0
+[14:03:26] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed0  (1.4 min)  finished 3/60  running 2  rough ETA 0.4 h
+[14:03:34] start reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed0
+[14:03:56] DONE  reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed0  (1.4 min)  finished 4/60  running 2  rough ETA 0.4 h
+[14:04:04] start reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed0
+[14:04:22] DONE  reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed0  (1.3 min)  finished 5/60  running 2  rough ETA 0.4 h
+[14:04:34] start reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed0
+[14:04:50] DONE  reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed0  (1.3 min)  finished 6/60  running 2  rough ETA 0.4 h
+[14:05:04] start reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed0
+[14:05:24] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed0  (1.3 min)  finished 7/60  running 2  rough ETA 0.4 h
+[14:05:34] start reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed0
+[14:05:50] DONE  reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed0  (1.3 min)  finished 8/60  running 2  rough ETA 0.4 h
+[14:06:04] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed0
+[14:06:16] DONE  reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed0  (1.2 min)  finished 9/60  running 2  rough ETA 0.4 h
+[14:06:34] start reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed0
+[14:06:48] DONE  reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed0  (1.2 min)  finished 10/60  running 2  rough ETA 0.4 h
+[14:07:04] start reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed1
+[14:07:18] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed0  (1.2 min)  finished 11/60  running 2  rough ETA 0.4 h
+[14:07:34] start reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed1
+[14:07:48] DONE  reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed0  (1.2 min)  finished 12/60  running 2  rough ETA 0.3 h
+[14:08:04] start reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed1
+[14:08:18] DONE  reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed1  (1.2 min)  finished 13/60  running 2  rough ETA 0.3 h
+[14:08:34] start reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed1
+[14:08:49] DONE  reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed1  (1.2 min)  finished 14/60  running 2  rough ETA 0.3 h
+[14:09:05] start reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed1
+[14:09:17] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed1  (1.2 min)  finished 15/60  running 2  rough ETA 0.3 h
+[14:09:35] start reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed1
+[14:09:49] DONE  reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed1  (1.2 min)  finished 16/60  running 2  rough ETA 0.3 h
+[14:10:05] start reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed1
+[14:10:17] DONE  reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed1  (1.2 min)  finished 17/60  running 2  rough ETA 0.3 h
+[14:10:35] start reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed1
+[14:10:47] DONE  reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed1  (1.2 min)  finished 18/60  running 2  rough ETA 0.3 h
+[14:11:05] start reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed1
+[14:11:17] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed1  (1.2 min)  finished 19/60  running 2  rough ETA 0.3 h
+[14:11:35] start reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed1
+[14:11:47] DONE  reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed1  (1.2 min)  finished 20/60  running 2  rough ETA 0.3 h
+[14:12:05] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed1
+[14:12:15] DONE  reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed1  (1.2 min)  finished 21/60  running 2  rough ETA 0.3 h
+[14:12:35] start reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed1
+[14:12:47] DONE  reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed1  (1.2 min)  finished 22/60  running 2  rough ETA 0.3 h
+[14:13:05] start reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed2
+[14:13:15] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed1  (1.2 min)  finished 23/60  running 2  rough ETA 0.3 h
+[14:13:35] start reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed2
+[14:13:47] DONE  reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed1  (1.2 min)  finished 24/60  running 2  rough ETA 0.2 h
+[14:14:06] start reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed2
+[14:14:18] DONE  reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed2  (1.2 min)  finished 25/60  running 2  rough ETA 0.2 h
+[14:14:36] start reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed2
+[14:14:52] DONE  reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed2  (1.3 min)  finished 26/60  running 2  rough ETA 0.2 h
+[14:15:06] start reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed2
+[14:15:20] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed2  (1.2 min)  finished 27/60  running 2  rough ETA 0.2 h
+[14:15:36] start reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed2
+[14:15:48] DONE  reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed2  (1.2 min)  finished 28/60  running 2  rough ETA 0.2 h
+[14:16:06] start reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed2
+[14:16:16] DONE  reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed2  (1.2 min)  finished 29/60  running 2  rough ETA 0.2 h
+[14:16:36] start reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed2
+[14:16:54] DONE  reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed2  (1.3 min)  finished 30/60  running 2  rough ETA 0.2 h
+[14:17:06] start reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed2
+[14:17:28] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed2  (1.4 min)  finished 31/60  running 2  rough ETA 0.2 h
+[14:17:36] start reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed2
+[14:17:54] DONE  reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed2  (1.3 min)  finished 32/60  running 2  rough ETA 0.2 h
+[14:18:06] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed2
+[14:18:22] DONE  reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed2  (1.3 min)  finished 33/60  running 2  rough ETA 0.2 h
+[14:18:36] start reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed2
+[14:18:50] DONE  reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed2  (1.2 min)  finished 34/60  running 2  rough ETA 0.2 h
+[14:19:06] start reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed3
+[14:19:18] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed2  (1.2 min)  finished 35/60  running 2  rough ETA 0.2 h
+[14:19:37] start reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed3
+[14:19:51] DONE  reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed2  (1.2 min)  finished 36/60  running 2  rough ETA 0.2 h
+[14:20:07] start reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed3
+[14:20:27] DONE  reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed3  (1.3 min)  finished 37/60  running 2  rough ETA 0.2 h
+[14:20:37] start reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed3
+[14:20:57] DONE  reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed3  (1.3 min)  finished 38/60  running 2  rough ETA 0.2 h
+[14:21:07] start reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed3
+[14:21:27] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed3  (1.3 min)  finished 39/60  running 2  rough ETA 0.1 h
+[14:21:37] start reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed3
+[14:21:49] DONE  reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed3  (1.2 min)  finished 40/60  running 2  rough ETA 0.1 h
+[14:22:07] start reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed3
+[14:22:23] DONE  reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed3  (1.3 min)  finished 41/60  running 2  rough ETA 0.1 h
+[14:22:37] start reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed3
+[14:22:51] DONE  reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed3  (1.2 min)  finished 42/60  running 2  rough ETA 0.1 h
+[14:23:07] start reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed3
+[14:23:23] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed3  (1.3 min)  finished 43/60  running 2  rough ETA 0.1 h
+[14:23:37] start reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed3
+[14:23:57] DONE  reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed3  (1.3 min)  finished 44/60  running 2  rough ETA 0.1 h
+[14:24:07] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed3
+[14:24:25] DONE  reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed3  (1.3 min)  finished 45/60  running 2  rough ETA 0.1 h
+[14:24:37] start reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed3
+[14:24:55] DONE  reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed3  (1.3 min)  finished 46/60  running 2  rough ETA 0.1 h
+[14:25:07] start reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed4
+[14:25:24] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed3  (1.3 min)  finished 47/60  running 2  rough ETA 0.1 h
+[14:25:38] start reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed4
+[14:25:58] DONE  reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed3  (1.3 min)  finished 48/60  running 2  rough ETA 0.1 h
+[14:26:08] start reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed4
+[14:26:32] DONE  reclearn_e128pair_mTRF_snr0.1_nt6000_k8_seed4  (1.4 min)  finished 49/60  running 2  rough ETA 0.1 h
+[14:26:38] start reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed4
+[14:26:58] DONE  reclearn_e128pair_mTRF_snr0.1_nt12000_k8_seed4  (1.3 min)  finished 50/60  running 2  rough ETA 0.1 h
+[14:27:08] start reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed4
+[14:27:26] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k8_seed4  (1.3 min)  finished 51/60  running 2  rough ETA 0.1 h
+[14:27:38] start reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed4
+[14:28:00] DONE  reclearn_e128pair_mTRF_snr0.1_nt48000_k8_seed4  (1.4 min)  finished 52/60  running 2  rough ETA 0.1 h
+[14:28:08] start reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed4
+[14:28:24] DONE  reclearn_e128pair_A-C1_snr0.1_nt6000_k8_seed4  (1.3 min)  finished 53/60  running 2  rough ETA 0.0 h
+[14:28:38] start reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed4
+[14:28:54] DONE  reclearn_e128pair_A-C1_snr0.1_nt12000_k8_seed4  (1.3 min)  finished 54/60  running 2  rough ETA 0.0 h
+[14:29:08] start reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed4
+[14:29:20] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k8_seed4  (1.2 min)  finished 55/60  running 2  rough ETA 0.0 h
+[14:29:38] start reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed4
+[14:29:50] DONE  reclearn_e128pair_A-C1_snr0.1_nt48000_k8_seed4  (1.2 min)  finished 56/60  running 2  rough ETA 0.0 h
+[14:30:08] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed4
+[14:30:20] DONE  reclearn_e128pair_BM-C2_snr0.1_nt6000_k8_seed4  (1.2 min)  finished 57/60  running 2  rough ETA 0.0 h
+[14:30:38] start reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed4
+[14:30:50] DONE  reclearn_e128pair_BM-C2_snr0.1_nt12000_k8_seed4  (1.2 min)  finished 58/60  running 2  rough ETA 0.0 h
+[14:31:23] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k8_seed4  (1.2 min)  finished 59/60  running 1  rough ETA 0.0 h
+[14:31:51] DONE  reclearn_e128pair_BM-C2_snr0.1_nt48000_k8_seed4  (1.2 min)  finished 60/60  running 0  rough ETA 0.0 h
+finished in 0.51 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 45 total, 0 done, 45 pending
+[14:31:53] start reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed0
+[14:32:23] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed0  (0.5 min)  finished 1/45  running 0  rough ETA 0.4 h
+[14:32:23] start reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed0
+[14:32:53] start reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed0
+[14:33:07] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed0  (0.7 min)  finished 2/45  running 1  rough ETA 0.2 h
+[14:33:23] start reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed0
+[14:33:51] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed0  (1.0 min)  finished 3/45  running 1  rough ETA 0.3 h
+[14:33:53] start reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed0
+[14:33:55] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed0  (0.5 min)  finished 4/45  running 1  rough ETA 0.2 h
+[14:34:23] start reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed0
+[14:34:37] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed0  (0.7 min)  finished 5/45  running 1  rough ETA 0.2 h
+[14:34:53] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed0
+[14:35:19] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed0  (0.9 min)  finished 6/45  running 1  rough ETA 0.2 h
+[14:35:23] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed0
+[14:35:25] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed0  (0.5 min)  finished 7/45  running 1  rough ETA 0.2 h
+[14:35:53] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed0
+[14:36:07] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed0  (0.7 min)  finished 8/45  running 1  rough ETA 0.2 h
+[14:36:23] start reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed1
+[14:36:52] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed0  (1.0 min)  finished 9/45  running 1  rough ETA 0.2 h
+[14:36:54] start reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed1
+[14:36:56] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed1  (0.5 min)  finished 10/45  running 1  rough ETA 0.2 h
+[14:37:24] start reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed1
+[14:37:36] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed1  (0.7 min)  finished 11/45  running 1  rough ETA 0.2 h
+[14:37:54] start reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed1
+[14:38:18] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed1  (0.9 min)  finished 12/45  running 1  rough ETA 0.2 h
+[14:38:24] start reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed1
+[14:38:26] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed1  (0.5 min)  finished 13/45  running 1  rough ETA 0.2 h
+[14:38:54] start reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed1
+[14:39:06] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed1  (0.7 min)  finished 14/45  running 1  rough ETA 0.2 h
+[14:39:24] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed1
+[14:39:48] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed1  (0.9 min)  finished 15/45  running 1  rough ETA 0.2 h
+[14:39:54] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed1
+[14:39:56] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed1  (0.5 min)  finished 16/45  running 1  rough ETA 0.2 h
+[14:40:24] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed1
+[14:40:34] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed1  (0.7 min)  finished 17/45  running 1  rough ETA 0.2 h
+[14:40:54] start reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed2
+[14:41:16] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed1  (0.9 min)  finished 18/45  running 1  rough ETA 0.2 h
+[14:41:24] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed2  (0.5 min)  finished 19/45  running 0  rough ETA 0.3 h
+[14:41:24] start reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed2
+[14:41:54] start reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed2
+[14:42:04] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed2  (0.7 min)  finished 20/45  running 1  rough ETA 0.1 h
+[14:42:25] start reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed2
+[14:42:49] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed2  (0.9 min)  finished 21/45  running 1  rough ETA 0.1 h
+[14:42:55] start reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed2
+[14:42:57] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed2  (0.5 min)  finished 22/45  running 1  rough ETA 0.1 h
+[14:43:25] start reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed2
+[14:43:37] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed2  (0.7 min)  finished 23/45  running 1  rough ETA 0.1 h
+[14:43:55] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed2
+[14:44:23] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed2  (1.0 min)  finished 24/45  running 1  rough ETA 0.1 h
+[14:44:25] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed2
+[14:44:27] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed2  (0.5 min)  finished 25/45  running 1  rough ETA 0.1 h
+[14:44:55] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed2
+[14:45:09] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed2  (0.7 min)  finished 26/45  running 1  rough ETA 0.1 h
+[14:45:25] start reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed3
+[14:45:51] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed2  (0.9 min)  finished 27/45  running 1  rough ETA 0.1 h
+[14:45:55] start reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed3
+[14:45:57] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed3  (0.5 min)  finished 28/45  running 1  rough ETA 0.1 h
+[14:46:25] start reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed3
+[14:46:39] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed3  (0.7 min)  finished 29/45  running 1  rough ETA 0.1 h
+[14:46:55] start reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed3
+[14:47:23] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed3  (1.0 min)  finished 30/45  running 1  rough ETA 0.1 h
+[14:47:25] start reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed3
+[14:47:27] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed3  (0.5 min)  finished 31/45  running 1  rough ETA 0.1 h
+[14:47:56] start reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed3
+[14:48:08] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed3  (0.7 min)  finished 32/45  running 1  rough ETA 0.1 h
+[14:48:26] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed3
+[14:48:52] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed3  (0.9 min)  finished 33/45  running 1  rough ETA 0.1 h
+[14:48:56] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed3
+[14:48:58] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed3  (0.5 min)  finished 34/45  running 1  rough ETA 0.1 h
+[14:49:26] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed3
+[14:49:40] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed3  (0.7 min)  finished 35/45  running 1  rough ETA 0.1 h
+[14:49:56] start reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed4
+[14:50:22] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed3  (0.9 min)  finished 36/45  running 1  rough ETA 0.1 h
+[14:50:26] start reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed4
+[14:50:28] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k2_seed4  (0.5 min)  finished 37/45  running 1  rough ETA 0.0 h
+[14:50:56] start reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed4
+[14:51:08] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k4_seed4  (0.7 min)  finished 38/45  running 1  rough ETA 0.0 h
+[14:51:26] start reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed4
+[14:51:52] DONE  reclearn_e128pair_mTRF_snr0.1_nt24000_k6_seed4  (0.9 min)  finished 39/45  running 1  rough ETA 0.0 h
+[14:51:56] start reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed4
+[14:51:58] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k2_seed4  (0.5 min)  finished 40/45  running 1  rough ETA 0.0 h
+[14:52:26] start reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed4
+[14:52:40] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k4_seed4  (0.7 min)  finished 41/45  running 1  rough ETA 0.0 h
+[14:52:56] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed4
+[14:53:22] DONE  reclearn_e128pair_A-C1_snr0.1_nt24000_k6_seed4  (0.9 min)  finished 42/45  running 1  rough ETA 0.0 h
+[14:53:26] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed4
+[14:53:29] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k2_seed4  (0.5 min)  finished 43/45  running 1  rough ETA 0.0 h
+[14:53:57] start reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed4
+[14:54:09] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k4_seed4  (0.7 min)  finished 44/45  running 1  rough ETA 0.0 h
+[14:54:53] DONE  reclearn_e128pair_BM-C2_snr0.1_nt24000_k6_seed4  (0.9 min)  finished 45/45  running 0  rough ETA 0.0 h
+finished in 0.38 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 7 total, 0 done, 7 pending
+[14:54:55] start rec_e128nuts_mTRF_snr0.1_seed0

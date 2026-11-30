@@ -85,11 +85,11 @@ def build_jobs(a):
                     cmd = MOD + ["stage1", "--band", band, "--snr", snr, "--seed", str(seed)] + extra
                     jobs.append(Job(name, cmd, cpus=1, mem_gb=a.ieeg_mem_gb, out=out))
     if "smoothness" in a.only:
-        for model in ("B-pop-amp", "B-pop-hyp"):
-            out = os.path.join(FIG2, f"smooth_{model}.jsonl")
+        for model in a.smooth_models.split(","):
+            out = os.path.join(FIG2, f"smooth{a.tag}_{model}.jsonl")
             cmd = MOD + ["stage2", "--model", model, "--mode", "null", "--patient_width_sd", "0.45", "--n_patients", "6",
                          "--chains", "4"] + (a.smooth_args.split() if a.smooth_args else [])
-            jobs.append(Job(f"smoothness_{model}", cmd, cpus=4, mem_gb=6, out=out))
+            jobs.append(Job(f"smoothness{a.tag}_{model}", cmd, cpus=a.stage2_cpus, mem_gb=6, out=out))
     if "ladder" in a.only:        # one model x one simulated effect x one seed per job (one model at a time)
         extra = a.stage2_args.split() if a.stage2_args else []
         for seed in parse_range(a.seeds):
@@ -110,6 +110,22 @@ def build_jobs(a):
                                      "--n_times", nt, "--fit_patients", k]
                         jobs.append(Job(name, cmd + extra, cpus=a.stage2_cpus, mem_gb=a.stage2_mem_gb,
                                         out=os.path.join(FIG2, name + ".jsonl")))
+    if "recovery" in a.only or "reclearn" in a.only:       # the 7 x 7 model-recovery matrix: one job per (generator, SNR, seed[, size])
+        REC = os.path.join(RES, "recovery"); os.makedirs(REC, exist_ok=True); extra = a.rec_args.split() if a.rec_args else []
+        for seed in parse_range(a.seeds):
+            for gen in a.rec_gens.split(","):
+                for snr in a.rec_snrs.split(","):
+                    if "recovery" in a.only:
+                        name = f"rec{a.tag}_{gen}_snr{snr}_seed{seed}"
+                        jobs.append(Job(name, MOD + ["recovery", "--gen", gen, "--seed", str(seed), "--snr", snr, "--out", os.path.join(REC, name + ".jsonl")] + extra,
+                                        cpus=a.stage2_cpus, mem_gb=a.stage2_mem_gb, out=os.path.join(REC, name + ".jsonl")))
+                    if "reclearn" in a.only:
+                        for nt in a.n_times_list.split(","):
+                            for k in a.fit_patients_list.split(","):
+                                name = f"reclearn{a.tag}_{gen}_snr{snr}_nt{nt}_k{k}_seed{seed}"
+                                jobs.append(Job(name, MOD + ["recovery", "--gen", gen, "--seed", str(seed), "--snr", snr, "--n_times", nt, "--fit_patients", k,
+                                                              "--out", os.path.join(REC, name + ".jsonl")] + extra,
+                                                cpus=a.stage2_cpus, mem_gb=a.stage2_mem_gb, out=os.path.join(REC, name + ".jsonl")))
     return jobs
 
 
@@ -179,7 +195,7 @@ def finalize(job, rc):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", nargs="+", default=["testbed"], choices=["smoke", "testbed", "smoothness", "ieeg1", "ladder", "learning"])
+    ap.add_argument("--only", nargs="+", default=["testbed"], choices=["smoke", "testbed", "smoothness", "ieeg1", "ladder", "learning", "recovery", "reclearn"])
     ap.add_argument("--seeds", default="0-99")
     ap.add_argument("--snrs", default="0.005,0.03,0.2")
     ap.add_argument("--cpus", type=int, default=None, help="cores to use (default: all but one)")
@@ -198,11 +214,15 @@ def main():
     ap.add_argument("--no-thermal-guard", action="store_true", help="do not wait when macOS reports CPU throttling")
     ap.add_argument("--models", default="A-pop,B-pop-amp,B-pop-hyp", help="ladder/learning: models, one job each")
     ap.add_argument("--modes", default="null,gain,latency,width", help="ladder: simulated effects (learning uses the first)")
+    ap.add_argument("--smooth-models", default="B-pop-amp,B-pop-hyp", help="models of the smoothness-recovery job family")
     ap.add_argument("--stage2-args", default="", help="extra args for stage-2 jobs (e.g. --n_patients 8 --draws 1000)")
     ap.add_argument("--stage2-cpus", type=int, default=4)
     ap.add_argument("--stage2-mem-gb", type=float, default=6.0)
     ap.add_argument("--n-times-list", default="12000,24000,48000,96000", help="learning: recording lengths (samples at 100 Hz)")
     ap.add_argument("--fit-patients-list", default="2,4,6", help="learning: number of patients in the fit")
+    ap.add_argument("--rec-gens", default="mTRF,A-C1,A-C2,BM-C1,BM-C2,BSE-C1,BSE-C2", help="recovery: data-generating models")
+    ap.add_argument("--rec-snrs", default="0.1", help="recovery: SNR list")
+    ap.add_argument("--rec-args", default="", help="extra args for recovery jobs")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-jobs", type=int, default=None, help="stop after launching this many jobs (for trials)")

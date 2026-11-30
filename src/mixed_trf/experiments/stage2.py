@@ -21,7 +21,7 @@ import numpy as np
 from mixed_trf.core.design import unit_design
 from mixed_trf.estimators.decomposition import decompose
 from mixed_trf.models.registry import MODELS, fit
-from mixed_trf.simulation.templates import DT, STRENGTH
+from mixed_trf.simulation.templates import DT, STRENGTH, effect_for, erp
 from mixed_trf.simulation.testbed import make_dataset
 
 
@@ -68,11 +68,12 @@ def run(a):
 
     t0 = time.time()
     res = fit(a.model, sub, pat, taus, draws=a.draws, tune=a.tune, chains=a.chains, cores=a.cores, seed=a.seed,
-              target_accept=a.target_accept)
+              target_accept=a.target_accept,
+              **{k: v for k, v in (("n_basis", a.n_basis), ("basis_c", a.basis_c), ("ell0", a.ell0)) if v is not None})
     tr = res.trace
     hp = res.h_pop.mean(axis=(0, 1))                                    # (2, L)
     g, sh, om, _ = decompose(hp[0], hp[1], taus)
-    row = {"model": a.model, "mode": a.mode, "seed": a.seed, "snr": a.snr, "n_patients": a.n_patients,
+    row = {"n_basis": a.n_basis, "basis_c": a.basis_c, "ell0": a.ell0, "model": a.model, "mode": a.mode, "seed": a.seed, "snr": a.snr, "n_patients": a.n_patients,
            "fit_patients": int(a.fit_patients or a.n_patients), "n_electrodes": a.n_electrodes,
            "n_times": a.n_times, "holdout": a.holdout, "elapsed_s": time.time() - t0,
            "n_divergences": int(tr.sample_stats["diverging"].sum()), "bfmi": _bfmi(tr),
@@ -87,9 +88,18 @@ def run(a):
     dec = np.array([decompose(hs[i, 0], hs[i, 1], taus)[:3] for i in idx])
     row["est_90ci"] = {k: [float(np.percentile(dec[:, j], 5)), float(np.percentile(dec[:, j], 95))]
                        for j, k in enumerate(("gain", "shift_ms", "width"))}
+    # recovered response curves vs the simulated truth (h1 truth = effect of +1 SD of surprisal, central difference)
+    eff = effect_for(a.mode)
+    row["trf"] = {"taus": taus.tolist(),
+                  "mean": hs.mean(axis=0).tolist(),
+                  "lo": np.percentile(hs, 5, axis=0).tolist(), "hi": np.percentile(hs, 95, axis=0).tolist(),
+                  "truth": [erp(taus, 0.0, eff).tolist(), ((erp(taus, 1.0, eff) - erp(taus, -1.0, eff)) / 2).tolist()],
+                  "note": "posterior is on the standardised-y scale; compare SHAPES (figures rescale by least squares)"}
     if a.model.endswith("hyp") or "hyp" in a.model:
         ell = np.asarray(tr.posterior["ell_unit_0"].values).mean(axis=(0, 1))
         wt = np.array([u["wscale"] for u in units])[keep]
+        if a.model.endswith("-ss"):                                     # one unit per patient: average true width per patient
+            wt = np.exp(np.array([np.mean(np.log(wt[pat == q])) for q in range(int(pat.max()) + 1)]))
         row["corr_log_ell_vs_log_true_width"] = float(np.corrcoef(np.log(ell), np.log(wt))[0, 1])
     if a.holdout is not None:                                           # population-only prediction of unseen units
         h = np.concatenate([hp[0], hp[1]])
@@ -123,6 +133,9 @@ def build_parser():
     ap.add_argument("--chains", type=int, default=4)
     ap.add_argument("--cores", type=int, default=None)
     ap.add_argument("--target_accept", type=float, default=0.9)
+    ap.add_argument("--n_basis", type=int, default=None, help="A-pop: number of raised-cosine basis functions (default 10)")
+    ap.add_argument("--basis_c", type=float, default=None, help="A-pop: raised-cosine log-warping constant (default 5)")
+    ap.add_argument("--ell0", type=float, default=None, help="B models: prior centre of the length scale in ms (default 100)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
     return ap
