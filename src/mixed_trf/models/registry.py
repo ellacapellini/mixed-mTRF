@@ -8,6 +8,7 @@ Models (each differs from the previous by exactly one ingredient):
     A-pop-10   same with 10 functions (original resolution; underfits N1/N400 peaks)
     B-pop-amp  GP prior on h(tau), amplitude pooled, ONE shared length scale
     B-pop-hyp  GP deviations with hierarchical length scale + amplitude         (Model B with population mean)
+    *-ss       the same three models on patient-pooled sufficient statistics (one unit per patient; fast)
 """
 from __future__ import annotations
 
@@ -21,8 +22,21 @@ MODELS = {
 }
 
 
+# "-ss" = patient-level (summary-statistic) versions in the spirit of Nalborczyk & Burkner: each patient's electrodes are pooled
+# into ONE unit (shared TRF, exact likelihood from the pooled sufficient statistics); the hierarchy is population -> patient only.
+# ~1000 electrode units become 8 patient units, so the hyperparameter hierarchy is affordable.
+for _b in ("A-pop", "B-pop-amp", "B-pop-hyp"):
+    MODELS[_b + "-ss"] = dict(MODELS[_b], unit_level=False, pooled=True)
+
+
 def fit(name, ss, patient_idx, taus, **kw):
     if name not in MODELS:
         raise KeyError(f"unknown model {name!r}; choose from {sorted(MODELS)}")
-    from .pop_trf import fit_pop_trf          # lazy: PyMC is only needed for Stage 2
-    return fit_pop_trf(ss, patient_idx, taus, **{**MODELS[name], **kw})
+    from .pop_trf import fit_pop_trf, pool_by_patient      # lazy: PyMC is only needed for Stage 2
+    cfg = dict(MODELS[name])
+    if cfg.pop("pooled", False):
+        from .pop_trf_marg import fit_pop_trf_marg          # collapsed engine: TRF coefficients integrated out exactly
+        ss, _ = pool_by_patient(ss, patient_idx)
+        cfg.pop("unit_level", None)
+        return fit_pop_trf_marg(ss, taus, **{**cfg, **{k: v for k, v in kw.items() if k != "tune" or True}})
+    return fit_pop_trf(ss, patient_idx, taus, **{**cfg, **kw})

@@ -1,0 +1,73 @@
+processed sub-001
+processed sub-002
+processed sub-003
+processed sub-004
+processed sub-005
+processed sub-006
+processed sub-007
+processed sub-008
+processed sub-009
+processed sub-010
+processed sub-011
+processed sub-012
+processed sub-013
+processed sub-014
+processed sub-015
+processed sub-016
+processed sub-017
+processed sub-018
+processed sub-019
+processed sub-020
+processed sub-021
+processed sub-022
+processed sub-023
+processed sub-024
+processed sub-025
+processed sub-026
+processed sub-027
+processed sub-028
+processed sub-029
+processed sub-030
+processed sub-031
+processed sub-032
+processed sub-033
+processed sub-034
+processed sub-035
+processed sub-036
+processed sub-037
+processed sub-038
+processed sub-039
+processed sub-040
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_ridge_sd]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 0 seconds.
+  k=40 rep=0 mTRF: within r 0.1447
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, kappa]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 124 seconds.
+  k=40 rep=0 A-C1: within r 0.1716
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 123 seconds.
+  k=40 rep=0 A-C2: within r 0.1778
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 547 seconds.
+  k=40 rep=0 BM-C1: within r 0.1775
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 5072 seconds.
+  k=40 rep=0 BM-C2: within r 0.1776
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 589 seconds.
+  k=40 rep=0 BSE-C1: within r 0.1777
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]

@@ -12,6 +12,7 @@ dependencies = ["numpy", "scipy", "matplotlib"]
 [project.optional-dependencies]
 bayes = ["pymc>=5", "arviz", "pytensor"]
 dev = ["pytest"]
+eeg = ["mne", "pandas"]
 
 [project.scripts]
 mixed-trf = "mixed_trf.cli:main"

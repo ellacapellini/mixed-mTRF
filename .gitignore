@@ -8,4 +8,4 @@ __pycache__/
 logs/
 results/**/*.partial
 results/done/
-EOF
+EOFdata/

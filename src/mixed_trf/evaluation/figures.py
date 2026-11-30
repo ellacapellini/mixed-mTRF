@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import collections
 import glob
+import itertools
 import json
 import os
 
@@ -33,8 +34,11 @@ PARAMS = ["gain (per SD)", "shift (ms per SD)", "width (log, per SD)"]
 SESOI = np.array([0.10, 10.0, 0.10])
 ACTIVE = {"gain": 0, "latency": 1, "width": 2}                       # mechanism -> parameter it changes
 MODE_COL = {"null": "#7f7f7f", "gain": "#1f77b4", "latency": "#d62728", "width": "#2ca02c"}
+SEVEN = ["A-pop", "A-pop-10", "B-pop-amp", "B-pop-hyp", "A-pop-ss", "B-pop-amp-ss", "B-pop-hyp-ss"]   # the seven-model ladder
+SESOI_S2 = {"gain": 0.10, "shift_ms": 10.0, "width": 0.10}      # Stage-2 parameter keys (Stage 1 keeps its own SESOI list)
 MODEL_COL = {"A-pop": "#1f77b4", "B-pop-amp": "#ff7f0e", "B-pop-hyp": "#2ca02c",
-             "B-pop-amp-se": "#9467bd", "B-pop-hyp-se": "#8c564b"}
+             "B-pop-amp-se": "#9467bd", "B-pop-hyp-se": "#8c564b",
+             "A-pop-10": "#aec7e8", "A-pop-ss": "#17becf", "B-pop-amp-ss": "#e377c2", "B-pop-hyp-ss": "#bcbd22"}
 
 
 def wilson(k, n, z=1.645):
@@ -215,7 +219,7 @@ def s1_power_map(rows, out, plt):
     for bi, band in enumerate(bands):
         for mode, j in ACTIVE.items():
             a = ax[bi, j]
-            for snr, ls in zip(snrs, ("-", "--", ":")):
+            for snr, ls in zip(snrs, itertools.cycle(("-", "--", ":", "-.", (0, (5, 1))))):
                 if len({r.get("effect_scale", 1.0) for r in rows if r["band"] == band and r["snr"] == snr}) < 2:
                     continue                                   # a single effect size is not a curve
                 ps, lo, hi, xs = [], [], [], []
@@ -264,6 +268,134 @@ def s2_trf_recovery(rows, out, plt):
     fig.tight_layout(); _save(fig, out, "s2_trf_recovery.png")
 
 
+def _ref(r):
+    """Reference truth THROUGH THE ESTIMATOR: gain/shift/width of the exact true curves (the first-order decomposition is not exact for
+    large effects, e.g. nominal 25 ms -> 21.1 ms and nominal width 0.25 -> 0.154), so a model is judged against what the estimator can return."""
+    if "trf" in r and "truth" in r["trf"]:
+        from mixed_trf.estimators.decomposition import decompose
+        t = np.array(r["trf"]["taus"]); h0, h1 = (np.array(x) for x in r["trf"]["truth"])
+        if np.max(np.abs(h1)) < 1e-12:
+            return {"gain": 0.0, "shift_ms": 0.0, "width": 0.0}
+        g, sh, w, _ = decompose(h0, h1, t)
+        return {"gain": g, "shift_ms": sh, "width": w}
+    return dict(r["truth"])
+
+
+def _scaled(r, q="mean"):
+    """posterior curves on the scale of the truth (h0-matched least squares, as in s2_trf_recovery), normalised by the truth's h0 peak."""
+    sc = np.max(np.abs(r["trf"]["truth"][0]))
+    m0, t0 = np.array(r["trf"]["mean"][0]), np.array(r["trf"]["truth"][0])
+    s = float(m0 @ t0 / (m0 @ m0 + 1e-12))
+    return [np.array(r["trf"][q][k]) * s / sc for k in (0, 1)], [np.array(r["trf"]["truth"][k]) / sc for k in (0, 1)]
+
+
+def _models_present(rows):
+    have = {r["model"] for r in rows}
+    return [m for m in SEVEN if m in have] + sorted(have - set(SEVEN))
+
+
+def s2_recovery_grid(rows, out, plt):
+    """Recovery grid map: models x (simulated mechanism x parameter). Left: median bias in SESOI units vs the reference truth;
+    right: coverage of the reference by the 90 % interval. One row of panels per SNR."""
+    rows = [r for r in rows if "trf" in r and r.get("n_patients") == r.get("fit_patients", r.get("n_patients"))]
+    if not rows:
+        return print("s2_recovery_grid: no rows with saved TRFs")
+    models = _models_present(rows); snrs = sorted({r["snr"] for r in rows})
+    modes = [m for m in ("null", "gain", "latency", "width") if any(r["mode"] == m for r in rows)]
+    cols = [(m, p) for m in modes for p in ("gain", "shift_ms", "width")]
+    fig, ax = plt.subplots(len(snrs), 2, figsize=(2 + 0.55 * len(cols) * 2.1, 1.2 + 0.55 * len(models) * len(snrs) + 1.2), squeeze=False)
+    for si, snr in enumerate(snrs):
+        B = np.full((len(models), len(cols)), np.nan); C = np.full_like(B, np.nan); N = np.zeros_like(B)
+        for i, model in enumerate(models):
+            for j, (mode, par) in enumerate(cols):
+                rs = [r for r in rows if r["model"] == model and r["mode"] == mode and r["snr"] == snr]
+                if not rs:
+                    continue
+                ref = [_ref(r)[par] for r in rs]; est = [r["est"][par] for r in rs]
+                B[i, j] = np.median(np.array(est) - np.array(ref)) / SESOI_S2[par]
+                C[i, j] = np.mean([r["est_90ci"][par][0] <= f <= r["est_90ci"][par][1] for r, f in zip(rs, ref)]); N[i, j] = len(rs)
+        for k, (M, ttl, cm, lim) in enumerate(((B, "median bias (SESOI units; |.|<0.3 = tolerance)", "RdBu_r", (-1, 1)),
+                                               (C, "coverage of the reference by the 90 % interval", "RdYlGn", (0.5, 1)))):
+            a = ax[si, k]; im = a.imshow(M, cmap=cm, vmin=lim[0], vmax=lim[1], aspect="auto")
+            for i in range(M.shape[0]):
+                for j in range(M.shape[1]):
+                    if np.isfinite(M[i, j]):
+                        a.text(j, i, f"{M[i, j]:+.2f}" if k == 0 else f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7)
+            a.set_xticks(range(len(cols))); a.set_xticklabels([f"{m}\n{ {'gain':'gain','shift_ms':'shift','width':'width'}[p]}" for m, p in cols], fontsize=6)
+            a.set_yticks(range(len(models))); a.set_yticklabels(models, fontsize=7); a.set_title(f"SNR {snr}: {ttl}", fontsize=8)
+            for x in np.arange(2.5, len(cols) - 1, 3):
+                a.axvline(x, c="k", lw=0.8)
+            fig.colorbar(im, ax=a, fraction=0.03)
+    fig.suptitle("Recovery grid map (reference = true curves passed through the same decomposition; blank = not run)", fontsize=9)
+    fig.tight_layout(); _save(fig, out, "s2_recovery_grid.png")
+
+
+def s2_compare(rows, out, plt):
+    """N x N model comparison on the SAME fits (paired by mode, SNR, seed, data size): cell (row i, column j) = median paired
+    difference of the h1 recovery error, err_i - err_j, as a % of the truth's h1 peak (blue/negative = row model is better);
+    the number is the fraction of pairs where the ROW model wins; * = sign test p < 0.05."""
+    from scipy.stats import binomtest
+    rows = [r for r in rows if "trf" in r and r["mode"] != "null"]
+    if not rows:
+        return print("s2_compare: no non-null rows with saved TRFs")
+    models = _models_present(rows); err = {}
+    for r in rows:
+        (m0, m1), (t0, t1) = _scaled(r)
+        e = float(np.sqrt(np.mean((m1 - t1) ** 2)) / max(np.max(np.abs(t1)), 1e-12))
+        err[(r["model"], r["mode"], r["snr"], r["seed"], r.get("n_times"), r.get("fit_patients"))] = e
+    n = len(models); D = np.full((n, n), np.nan); W = np.full((n, n), np.nan); S = np.zeros((n, n), bool); K = np.zeros((n, n), int)
+    for i, a_ in enumerate(models):
+        for j, b_ in enumerate(models):
+            if i == j:
+                continue
+            d = [err[k] - err[(b_,) + k[1:]] for k in err if k[0] == a_ and (b_,) + k[1:] in err]
+            if len(d):
+                D[i, j] = 100 * np.median(d); W[i, j] = np.mean(np.array(d) < 0); K[i, j] = len(d)
+                S[i, j] = binomtest(int((np.array(d) < 0).sum()), len(d), 0.5).pvalue < 0.05
+    fig, a = plt.subplots(figsize=(1.6 + 0.95 * n, 1.2 + 0.85 * n))
+    lim = np.nanmax(np.abs(D)) if np.isfinite(D).any() else 1
+    im = a.imshow(D, cmap="RdBu_r", vmin=-lim, vmax=lim)
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                a.text(j, i, "-", ha="center", va="center", color="grey")
+            elif np.isfinite(D[i, j]):
+                a.text(j, i, f"{D[i, j]:+.1f}%\n{100 * W[i, j]:.0f}% wins{'*' if S[i, j] else ''}\nn={K[i, j]}", ha="center", va="center", fontsize=6.5)
+    a.set_xticks(range(n)); a.set_xticklabels(models, rotation=35, ha="right", fontsize=8); a.set_yticks(range(n)); a.set_yticklabels(models, fontsize=8)
+    a.set_xlabel("column model (comparator)"); a.set_ylabel("row model")
+    a.set_title("Paired comparison of h1 recovery error (negative/blue = row model better)", fontsize=9)
+    fig.colorbar(im, ax=a, fraction=0.04, label="median paired error difference (% of h1 peak)")
+    fig.tight_layout(); _save(fig, out, "s2_compare.png")
+
+
+def s2_overlay(rows, out, plt):
+    """Same-shape overlay: for every simulated mechanism the recovered h0 and h1 of ALL models on top of the truth (black dashed).
+    Line = median over seeds of the posterior mean, band = 10-90 % across seeds. Units: fraction of the truth's h0 peak."""
+    rows = [r for r in rows if "trf" in r and r["mode"] != "null"]
+    if not rows:
+        return print("s2_overlay: no non-null rows with saved TRFs")
+    models = _models_present(rows); modes = [m for m in ("gain", "latency", "width") if any(r["mode"] == m for r in rows)]
+    fig, ax = plt.subplots(len(modes), 2, figsize=(11, 3.1 * len(modes)), squeeze=False)
+    for mi, mode in enumerate(modes):
+        t = np.array(next(r for r in rows if r["mode"] == mode)["trf"]["taus"])
+        for k, name in enumerate(("h0 (baseline response)", "h1 (change per +1 SD of surprisal)")):
+            a = ax[mi, k]
+            for model in models:
+                rs = [r for r in rows if r["model"] == model and r["mode"] == mode]
+                if not rs:
+                    continue
+                M = np.array([_scaled(r)[0][k] for r in rs]); c = MODEL_COL.get(model, "C0")
+                a.fill_between(t, np.percentile(M, 10, 0), np.percentile(M, 90, 0), color=c, alpha=0.12)
+                a.plot(t, np.median(M, 0), color=c, lw=1.4, label=f"{model} (n={len(rs)})")
+            tr = _scaled(next(r for r in rows if r["mode"] == mode))[1][k]
+            a.plot(t, tr, "k--", lw=2, label="truth"); a.axhline(0, c="grey", lw=0.5)
+            a.set_title(f"{mode}: {name}", fontsize=9); a.set_xlabel("lag (ms)")
+    h, l = ax[0, 1].get_legend_handles_labels()
+    fig.suptitle("Same-shape overlay of the recovered response curves (all models vs truth)", fontsize=10)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.97)); fig.legend(h, l, loc="lower center", ncol=min(len(l), 4), fontsize=7.5, frameon=False)
+    _save(fig, out, "s2_overlay.png")
+
+
 def s2_ladder(rows, out, plt):
     rows = [r for r in rows if r["mode"] != "null" and _eff_of(r)]
     if not rows:
@@ -278,7 +410,11 @@ def s2_ladder(rows, out, plt):
                 key = _eff_of(r); lo, hi = r["est_90ci"][key]
                 a.vlines(ci + (k - len(rs) / 2) * 0.06, lo, hi, color=MODEL_COL.get(model, "C0"), lw=1.5)
                 a.plot([ci + (k - len(rs) / 2) * 0.06], [r["est"][key]], "o", color=MODEL_COL.get(model, "C0"), ms=4)
-        tr = rows and np.mean([r["truth"][_eff_of(r)] for r in rows if r["mode"] == mode]); a.axhline(tr, c="crimson", lw=2, label="truth")
+        nom = np.mean([r["truth"][_eff_of(r)] for r in rows if r["mode"] == mode])
+        ref = np.mean([_ref(r)[_eff_of(r)] for r in rows if r["mode"] == mode])
+        a.axhline(ref, c="crimson", lw=2, label="truth through the estimator")
+        if abs(nom - ref) > 1e-9:
+            a.axhline(nom, c="crimson", lw=1, ls=":", label="nominal simulated value")
         a.axhline(0, c="k", lw=0.5); a.set_xticks(range(len(models))); a.set_xticklabels(models, rotation=20)
         a.set_title(f"{mode}: {PARAMS[ACTIVE[mode]]}"); a.legend(frameon=False)
     fig.tight_layout(); _save(fig, out, "s2_ladder.png")
@@ -317,10 +453,12 @@ def s2_smoothness(rows, out, plt):
     rows = [r for r in rows if "corr_log_ell_vs_log_true_width" in r]
     if not rows:
         return print("s2_smoothness: no B-pop-hyp rows with patient_width_sd > 0")
-    fig, a = plt.subplots(figsize=(4.5, 3.3))
-    v = [r["corr_log_ell_vs_log_true_width"] for r in rows]
-    a.scatter(range(len(v)), v, color=MODEL_COL["B-pop-hyp"]); a.axhline(0, c="k", lw=0.6); a.set_ylim(-1, 1)
-    a.set_xlabel("fit"); a.set_ylabel("corr(log length scale, log true width)"); a.set_title("smoothness recovery (B-pop-hyp)")
+    fig, a = plt.subplots(figsize=(4.8, 3.3)); models = sorted({r["model"] for r in rows})
+    for i, m in enumerate(models):
+        v = [r["corr_log_ell_vs_log_true_width"] for r in rows if r["model"] == m]
+        a.scatter([i] * len(v), v, color=MODEL_COL.get(m, "C0"), s=18); a.hlines(np.median(v), i - 0.25, i + 0.25, color="k")
+    a.axhline(0, c="k", lw=0.6); a.set_ylim(-1, 1); a.set_xticks(range(len(models))); a.set_xticklabels(models, rotation=15)
+    a.set_ylabel("corr(log length scale, log true width)"); a.set_title("smoothness recovery (one dot per fit, bar = median)")
     fig.tight_layout(); _save(fig, out, "s2_smoothness.png")
 
 
@@ -344,7 +482,7 @@ def main_stage2(argv=None):
     if not rows:
         raise SystemExit(f"no rows for {a.glob}")
     print(len(rows), "rows")
-    for f in (s2_trf_recovery, s2_ladder, s2_diagnostics, s2_heldout, s2_smoothness):
+    for f in (s2_recovery_grid, s2_compare, s2_overlay, s2_trf_recovery, s2_ladder, s2_diagnostics, s2_heldout, s2_smoothness):
         f(rows, a.out, plt)
 
 

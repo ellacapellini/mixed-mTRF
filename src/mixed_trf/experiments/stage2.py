@@ -98,6 +98,8 @@ def run(a):
     if a.model.endswith("hyp") or "hyp" in a.model:
         ell = np.asarray(tr.posterior["ell_unit_0"].values).mean(axis=(0, 1))
         wt = np.array([u["wscale"] for u in units])[keep]
+        if a.model.endswith("-ss"):                                     # one unit per patient: average true width per patient
+            wt = np.exp(np.array([np.mean(np.log(wt[pat == q])) for q in range(int(pat.max()) + 1)]))
         row["corr_log_ell_vs_log_true_width"] = float(np.corrcoef(np.log(ell), np.log(wt))[0, 1])
     if a.holdout is not None:                                           # population-only prediction of unseen units
         h = np.concatenate([hp[0], hp[1]])
