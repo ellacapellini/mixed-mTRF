@@ -131,7 +131,7 @@ def test_m0_diagnostic_fitter_and_paired_prefix_simulation():
     from mixed_trf.recovery.run import run
     rows = [run(types.SimpleNamespace(gen="mTRF", seed=0, snr=0.5, n_patients=2, n_electrodes=1, n_times=nt, fit_patients=None, frac_train=1.0, knots=3,
                                       models="mTRF", starts=1, maxiter=3, out=None, nuts=False, draws=10, tune=10, chains=1, common_frac=0.0, pool="auto",
-                                      electrode_shift_sd=0.0, c2_strength=1.0, sim_max_times=NT)) for nt in (3000, NT)]
+                                      electrode_shift_sd=0.0, c2_strength=1.0, patient_scale=1.0, sim_max_times=NT)) for nt in (3000, NT)]
     assert rows[0]["truth"]["h"] == rows[1]["truth"]["h"]
 
 
@@ -162,3 +162,12 @@ def test_sim_stats_matches_the_dense_pipeline():
     _, _, b2, _, yy2, _, _, _, _ = _sim_stats(X, ys[:, None])
     assert np.allclose(A_tr, ref["A_tr"][0]) and np.allclose(A_te, ref["A_te"][0])
     assert np.allclose(b2[0], ref["b_tr"][0]) and np.isclose(yy2[0], ref["yty_tr"][0])
+
+
+def test_learning_axis_keeps_the_test_block_fixed():
+    taus, H, pats = simulate("mTRF", 0, n_patients=3, n_electrodes=1, n_times=NT, snr=0.5, L=L)
+    kn = make_knots(pats, 3)
+    a = build_stats(pats, L, kn, NT, frac_train=0.25); b = build_stats(pats, L, kn, NT, frac_train=1.0)
+    assert np.abs(a["A_te"] - b["A_te"]).max() < 0.1 * np.abs(b["A_te"]).max() and np.allclose(a["n_te"], b["n_te"]) and a["n_tr"][0] < b["n_tr"][0]
+    r = fit("mTRF", b, taus, kn, n_starts=1, maxiter=3); b["eval_patients"] = 2
+    assert len(heldout_ll(r, b)[1]) == 2

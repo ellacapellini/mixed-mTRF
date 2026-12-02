@@ -60,14 +60,20 @@ def _confusion_rgb(M):
     return img
 
 
-def _heat(ax, M, txt, title, vmin=0, vmax=1, cmap="viridis", confusion=False):
+def _text_on(im, v):
+    """Black or white text, whichever reads on the actual colour of the cell (also for reversed colour maps)."""
+    r, g, b, _ = im.cmap(im.norm(v))
+    return "k" if 0.299 * r + 0.587 * g + 0.114 * b > 0.45 else "w"
+
+
+def _heat(ax, M, txt, title, vmin=0, vmax=1, cmap="viridis", confusion=False, fs=6.5):
     im = ax.imshow(_confusion_rgb(M), vmin=0, vmax=1) if confusion else ax.imshow(M, vmin=vmin, vmax=vmax, cmap=cmap)
     ax.set_xticks(range(7)); ax.set_xticklabels(GEN, rotation=45, ha="right"); ax.set_yticks(range(7)); ax.set_yticklabels(GEN)
     ax.set_xlabel("data-generating process"); ax.set_ylabel("fitting model"); ax.set_title(title, fontsize=10)
     for i in range(7):
         for j in range(7):
             if txt[i][j]:
-                ax.text(j, i, txt[i][j], ha="center", va="center", fontsize=6.5, color=("w" if M[i, j] > 0.6 else "k") if confusion else ("w" if (M[i, j] - vmin) / (vmax - vmin + 1e-12) < 0.6 else "k"))
+                ax.text(j, i, txt[i][j], ha="center", va="center", fontsize=fs, color=("w" if M[i, j] > 0.6 else "k") if confusion else _text_on(im, M[i, j]))
     for k in range(7):
         ax.add_patch(plt.Rectangle((k - .5, k - .5), 1, 1, fill=False, ec="k" if confusion else "w", lw=1.5))
     return im
@@ -104,7 +110,7 @@ def fig_matrix(rows, out, ref, tag=None):
     fig.savefig(os.path.join(out, "rec_matrix.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
     fig, ax = plt.subplots(figsize=(7.5, 6.2))
     im = _heat(ax, np.nan_to_num(D), [[f"{D[i, j]:.2f}" if np.isfinite(D[i, j]) else "" for j in range(7)] for i in range(7)],
-               "mean (best fitter - this fitter) held-out log-lik, x1e-3 nats/sample\n(0 = this fitter is always the best)", vmin=0, vmax=max(np.nanmax(D), 1e-6), cmap="magma_r")
+               "mean gap to the best fitter in held-out log-lik, x1e-3 nats/sample\n(0 = this fitter is always the best)", vmin=0, vmax=max(np.nanmax(D), 1e-6), cmap="magma_r", fs=9)
     fig.colorbar(im, shrink=0.7); fig.savefig(os.path.join(out, "rec_delta.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
     return main
 
@@ -163,10 +169,10 @@ def fig_overlay(main, out):
 
 
 def fig_learning(rows, out, ref):
-    gens = [g for g in GEN if any(r["gen"] == g for r in rows)]
     lrn = [r for r in rows if r["fit_patients"] != r["n_patients"] or r["frac_train"] != 1.0 or r["n_times"] != ref["n_times"]]
     if not lrn:
         return
+    gens = [g for g in GEN if any(r["gen"] == g for r in lrn)]            # only generators that were run for the learning block (no empty panels)
     fig, ax = plt.subplots(2, len(gens), figsize=(3.6 * len(gens), 6.5), squeeze=False)
     for j, g in enumerate(gens):
         for row_i, (key, xs) in enumerate((("n_times", "recording length (samples)"), ("fit_patients", "patients in the fit"))):
@@ -191,8 +197,21 @@ def fig_learning(rows, out, ref):
     h, l = ax[0, 0].get_legend_handles_labels()
     if h:
         fig.legend(h, l, loc="lower center", ncol=7, frameon=False)
-    fig.suptitle("Evolution of learning: what each model gains from more data / more patients", y=0.995)
+    fig.suptitle("Learning evolution (FIXED held-out block and patients): gain over the mTRF with more training data / more fitted patients", y=0.995)
     fig.tight_layout(rect=(0, 0.05, 1, 0.97)); fig.savefig(os.path.join(out, "rec_learning.png"), dpi=120, bbox_inches="tight"); plt.close(fig)
+
+
+def fig_homog(rows, out):
+    """Does the standard mTRF win when it IS the true model (data with NO surprisal effect and IDENTICAL patients)?  Win rate per fitter."""
+    if not rows:
+        return
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
+    for a_, key, ttl in ((ax[0], "winner_argmax", "argmax held-out log-lik"), (ax[1], "winner_parsimony", "parsimony rule (simplest within 1 SE)")):
+        w = [np.mean([r[key] == m for r in rows]) for m in GEN]
+        a_.bar(range(7), w, color=[COL[m] for m in GEN]); a_.set_xticks(range(7)); a_.set_xticklabels(GEN, rotation=45, ha="right"); a_.set_title(ttl, fontsize=9)
+    ax[0].set_ylabel(f"P(fitter wins), n = {len(rows)} datasets")
+    fig.suptitle("Sanity check: data from the mTRF with IDENTICAL patients - the group mTRF is the true model here", y=1.02)
+    fig.tight_layout(); fig.savefig(os.path.join(out, "rec_homog.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
 
 
 def _cell(rows, g, m, fn):
@@ -210,23 +229,30 @@ def _shape_corr(f, r):
     return float(np.corrcoef(t, h)[0, 1]) if h.std() > 1e-9 else 0.0
 
 
-def fig_triple(rows, main, out, allrows):
+def fig_triple(rows, main, out, allrows, rhat=True, name="rec_triple.png"):
     P = np.full((7, 7), np.nan); S = np.full((7, 7), np.nan); R = np.full((7, 7), np.nan); SP = np.full(7, np.nan)
     for i, g in enumerate(GEN):
         for j, m in enumerate(GEN):
             v = _cell(main, g, m, lambda f, r: f["pearson"] if "pearson" in f else None)
             P[i, j] = np.mean(v) if v else np.nan
             v = _cell(main, g, m, _shape_corr); S[i, j] = np.mean(v) if v else np.nan
+            if m == "mTRF" and g != "mTRF":      # no modulation term: shape recovery is not defined (not "0")
+                S[i, j] = np.nan
             if g == "mTRF":                      # no true effect: report SPURIOUS modulation instead = RMS(fitted contrast) / RMS(baseline response)
                 sp_ = _cell(main, g, m, lambda f, r: float(np.sqrt(np.mean((np.array(f["h"])[3] - np.array(f["h"])[0]) ** 2)) / max(np.sqrt(np.mean(np.array(f["h"])[1] ** 2)), 1e-12)))
                 SP[j] = np.mean(sp_) if sp_ else np.nan
             v = _cell(allrows, g, m, lambda f, r: (f.get("nuts") or {}).get("max_rhat")); R[i, j] = np.max(v) if v else np.nan
-    fig, ax = plt.subplots(1, 3, figsize=(21, 6.6))
-    for a, M, ttl, kw in ((ax[0], P, "held-out Pearson r (mean over datasets; green = better)", {"cmap": "RdYlGn"}), (ax[1], R, "worst R-hat over the hyperparameters\n(NUTS; green <= 1.01 < red, hatched = above 1.01; blank = not sampled)", {"vmin": 1.0, "vmax": 1.05, "cmap": "RdYlGn_r"}),
-                          (ax[2], S, "shape recovery: corr of h(z=+2)-h(z=-1), fitted vs true\nmTRF column = 0 by construction (no modulation term);\ntop row = no true effect: shows SPURIOUS modulation (fraction of baseline, 0 = ideal)", {"vmin": 0.0, "vmax": 1.0, "cmap": "RdYlGn"})):
+    panels = [(P, "held-out Pearson r (mean over datasets; green = better)", {"cmap": "RdYlGn"}),
+              (R, "worst R-hat over the hyperparameters\n(NUTS; green <= 1.01 < red, hatched = above 1.01; blank = not sampled)", {"vmin": 1.0, "vmax": 1.05, "cmap": "RdYlGn_r"}),
+              (S, "shape recovery: corr of h(z=+2)-h(z=-1), fitted vs true\nmTRF column = n/a (no modulation term);\ntop row = no true effect: shows SPURIOUS modulation (fraction of baseline, 0 = ideal)", {"vmin": 0.0, "vmax": 1.0, "cmap": "RdYlGn"})]
+    if not rhat:
+        panels = [panels[0], panels[2]]
+    fig, ax = plt.subplots(1, len(panels), figsize=(21 if rhat else 14.5, 6.6))
+    for a, (M, ttl, kw) in zip(np.atleast_1d(ax), panels):
         kw = dict(kw); kw.setdefault("cmap", "RdYlGn")
         vmin = kw.pop("vmin", np.nanmin(M) if np.isfinite(M).any() else 0); vmax = kw.pop("vmax", np.nanmax(M) if np.isfinite(M).any() else 1)
-        im = a.imshow(np.ma.masked_invalid(M), vmin=vmin, vmax=vmax, cmap=kw["cmap"])
+        cm = plt.get_cmap(kw["cmap"]).copy(); cm.set_bad("0.85")
+        im = a.imshow(np.ma.masked_invalid(M), vmin=vmin, vmax=vmax, cmap=cm)
         a.set_xticks(range(7)); a.set_xticklabels(GEN, rotation=45, ha="right"); a.set_yticks(range(7)); a.set_yticklabels(GEN)
         a.set_xlabel("fitting model"); a.set_ylabel("data-generating process"); a.set_title(ttl, fontsize=10)
         for i in range(7):
@@ -239,10 +265,50 @@ def fig_triple(rows, main, out, allrows):
         if M is S:
             for j in range(7):
                 if np.isfinite(SP[j]):
-                    a.text(j, 0, f"spurious\n{SP[j]:.2f}", ha="center", va="center", fontsize=6.5, color="0.25")
+                    a.text(j, 0, f"spurious\n{SP[j]:.2f}", ha="center", va="center", fontsize=7.5, color="0.25")
+            for i in range(1, 7):
+                a.text(0, i, "n/a", ha="center", va="center", fontsize=8, color="0.35")
         fig.colorbar(im, ax=a, shrink=0.75)
     fig.suptitle("Full 7 x 7 comparison (diagonal = fitting the generating model)", y=1.0)
-    fig.savefig(os.path.join(out, "rec_triple.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(os.path.join(out, name), dpi=130, bbox_inches="tight"); plt.close(fig)
+
+
+def fig_verdict(main, out, shape_thr=0.9, dr_thr=0.01, spur_thr=0.05, name="rec_verdict.png"):
+    """Recovery verdict per (generator, fitter): the share of datasets in which the fitter RECOVERED the generating response =
+    (modulation shape corr >= shape_thr, or spurious modulation <= spur_thr when the truth has no effect) AND (held-out Pearson within dr_thr of the best fitter on that dataset).
+    The thresholds are a choice, stated on the figure."""
+    V = np.full((7, 7), np.nan); T = [[""] * 7 for _ in range(7)]
+    for i, g in enumerate(GEN):
+        rg = [r for r in main if r["gen"] == g]
+        for j, m in enumerate(GEN):
+            ok = []
+            for r in rg:
+                if m not in r["fitters"] or any(q not in r["fitters"] for q in GEN):
+                    continue
+                best = max(r["fitters"][q]["pearson"] for q in GEN)
+                f = r["fitters"][m]; good_r = best - f["pearson"] <= dr_thr
+                H = np.array(f["h"]); Tt = np.array(r["truth"]["h"])
+                if (Tt[3] - Tt[0]).std() < 1e-9:     # no true effect
+                    sp = float(np.sqrt(np.mean((H[3] - H[0]) ** 2)) / max(np.sqrt(np.mean(H[1] ** 2)), 1e-12)); good_s = sp <= spur_thr
+                else:
+                    sc = _shape_corr(f, r); good_s = (sc is not None) and sc >= shape_thr
+                ok.append(good_r and good_s)
+            if ok:
+                V[i, j] = np.mean(ok); T[i][j] = f"{int(round(sum(ok)))}/{len(ok)}"
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("rg", ["#c0392b", "#f3b0a6", "#f6f1d8", "#a9d9a0", "#1e8449"])
+    fig, a = plt.subplots(figsize=(8.2, 6.4))
+    im = a.imshow(np.nan_to_num(V), vmin=0, vmax=1, cmap=cmap)
+    a.set_xticks(range(7)); a.set_xticklabels(GEN, rotation=45, ha="right"); a.set_yticks(range(7)); a.set_yticklabels(GEN)
+    a.set_xlabel("fitting model"); a.set_ylabel("data-generating process")
+    a.set_title(f"Recovered? share of datasets where the fit recovers the generating response\n(shape corr >= {shape_thr:g} [spurious <= {spur_thr:g} if no effect] and held-out r within {dr_thr:g} of the best fit)", fontsize=9)
+    for i in range(7):
+        for j in range(7):
+            if T[i][j]:
+                a.text(j, i, T[i][j], ha="center", va="center", fontsize=10, color="k" if 0.2 < V[i, j] < 0.8 else ("w" if V[i, j] >= 0.8 else "k"))
+        a.add_patch(plt.Rectangle((i - .5, i - .5), 1, 1, fill=False, ec="k", lw=1.8))
+    fig.colorbar(im, ax=a, shrink=0.75, label="share of datasets recovered")
+    fig.savefig(os.path.join(out, name), dpi=130, bbox_inches="tight"); plt.close(fig)
+    return V
 
 
 def fig_m0(main, out):
@@ -293,12 +359,13 @@ def fig_models(main, out, gen="BM-C2"):
     fig.tight_layout(); fig.savefig(os.path.join(out, "rec_models.png"), dpi=120, bbox_inches="tight"); plt.close(fig)
 
 
-def fig_sim_eeg(out, seed=0, n_patients=4, n_times=24000, snr=0.3):
+def fig_sim_eeg(out, seed=0, n_patients=4, n_times=24000, snr=0.1, n_electrodes=128, common_frac=0.5, electrode_shift_sd=10.0, c2_strength=1.0):
     from .generators import simulate
     fig, ax = plt.subplots(7, n_patients, figsize=(3.3 * n_patients, 11), sharex=True)
     k0, k1 = 20, 80
     for gi, g in enumerate(GEN):
-        taus, H, pats = simulate(g, seed, n_patients=n_patients, n_electrodes=4, n_times=n_times, snr=snr)
+        taus, H, pats = simulate(g, seed, n_patients=n_patients, n_electrodes=n_electrodes, n_times=n_times, snr=snr,
+                                 common_frac=common_frac if n_electrodes > 8 else 0.0, electrode_shift_sd=electrode_shift_sd if n_electrodes > 8 else 0.0, c2_strength=c2_strength)
         for q, p in enumerate(pats):
             y = p["y"].mean(0); on, z = p["onsets"], p["z"]
             lo, hi = np.quantile(z, [1 / 3, 2 / 3]); a = ax[gi, q]
@@ -312,7 +379,7 @@ def fig_sim_eeg(out, seed=0, n_patients=4, n_times=24000, snr=0.3):
             if q == 0:
                 a.set_ylabel(g)
     ax[-1, 0].set_xlabel("time from word onset (ms)")
-    fig.suptitle("Simulated EEG (mean of 4 electrodes), word-locked average +/- 1 SE: high surprisal (green) vs low (orange); rows = data-generating model", y=0.995)
+    fig.suptitle(f"Simulated EEG (mean of {n_electrodes} electrodes, SNR {snr} per electrode), word-locked average +/- 1 SE: high surprisal (green) vs low (orange); rows = data-generating model", y=0.995)
     fig.tight_layout(); fig.savefig(os.path.join(out, "rec_sim_eeg.png"), dpi=110, bbox_inches="tight"); plt.close(fig)
 
 
@@ -330,7 +397,7 @@ def fig_snr(rows, out):
         for m in GEN:
             y = [np.median([fn(r["fitters"][m], r) for r in base if round(r["snr"], 6) == sn and m in r["fitters"] and fn(r["fitters"][m], r) is not None] or [np.nan]) for sn in snrs]
             a.plot(snrs, y, "o-", color=COL[m], label=m, lw=1.4, ms=4)
-        a.set_xscale("log"); a.set_xlabel("SNR"); a.set_ylabel(ttl); a.set_title("A  " + ttl, loc="left", fontsize=10)
+        a.set_xscale("log"); a.set_xlabel("SNR"); a.set_ylabel(ttl); a.set_title("AB"[k] + "  " + ttl, loc="left", fontsize=10)
     axA[1].legend(ncol=1, fontsize=8, bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False)
     # B: Delta Pearson versus the best fitter in the dataset, per SNR, ordered by mean performance (Burkner Fig. 5B)
     delta = {m: {sn: [] for sn in snrs} for m in GEN}
@@ -349,7 +416,7 @@ def fig_snr(rows, out):
             bs = [np.mean(rng.choice(v, len(v))) for _ in range(500)]
             a.errorbar(v.mean(), yi, xerr=[[v.mean() - np.percentile(bs, 5)], [np.percentile(bs, 95) - v.mean()]], fmt="o", color=COL[m], capsize=2)
         a.axvline(0, color="k", ls="--", lw=0.6); a.set_yticks(range(len(order))); a.set_yticklabels(order if k == 0 else [])
-        a.set_title(f"B  SNR = {sn:g}", loc="left", fontsize=10); a.set_xlabel("held-out Pearson r - best model of that dataset")
+        a.set_title(f"C  SNR = {sn:g} (per electrode)", loc="left", fontsize=10); a.set_xlabel("held-out Pearson r - best model of that dataset")
     fig.suptitle("Recovery against signal-to-noise for the seven models (all generators pooled)", y=0.995)
     fig.tight_layout(); fig.savefig(os.path.join(out, "rec_snr.png"), dpi=120, bbox_inches="tight"); plt.close(fig)
 
@@ -362,7 +429,7 @@ def dedupe(rows):
     groups = {}
     for r in rows:
         key = (r["gen"], r["seed"], round(r["snr"], 6), r["n_times"], r["fit_patients"], r["frac_train"], r["n_patients"], r["n_electrodes"],
-               r.get("pool", "sum"), r.get("c2_strength", 1.0), r.get("sim_max_times"), r.get("task"))
+               r.get("pool", "sum"), r.get("c2_strength", 1.0), r.get("c2_mode", "all"), r.get("sim_max_times"), r.get("task"), r.get("patient_scale", 1.0))
         groups.setdefault(key, []).append(r)
     out = []
     for rs in groups.values():
@@ -396,7 +463,8 @@ def main(argv=None):
             rows = [r for r in rows if r.get("pool", "sum") == "mean"]
         # R-hat comes from the NUTS block (run once, at the default c2_strength): keep those rows whatever strength the matrix is drawn at
         nuts_rows = [r for r in rows if any(f.get("nuts") for f in r["fitters"].values())]
-        rows = [r for r in rows if abs(r.get("c2_strength", 1.0) - a.c2_strength) < 1e-9]
+        homog = [r for r in rows if r.get("patient_scale", 1.0) == 0.0 and r["gen"] == "mTRF"]
+        rows = [r for r in rows if abs(r.get("c2_strength", 1.0) - a.c2_strength) < 1e-9 and r.get("patient_scale", 1.0) == 1.0]
         print(f"NUTS (R-hat) cells found: {sum(1 for r in nuts_rows for f in r['fitters'].values() if f.get('nuts'))} in {len(nuts_rows)} datasets"
               f" (c2_strength {sorted(set(r.get('c2_strength', 1.0) for r in nuts_rows))})")
         print(f"using rows with {E} simulated electrodes, c2_strength {a.c2_strength}")
@@ -405,9 +473,9 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     ref = pick_main(rows)
     main_rows = fig_matrix(rows, a.out, ref); fig_shape(main_rows, a.out); fig_overlay(main_rows, a.out); fig_learning(rows, a.out, ref)
-    fig_triple(rows, main_rows, a.out, nuts_rows); fig_models(main_rows, a.out); fig_snr(rows, a.out); fig_m0(main_rows, a.out)
+    fig_triple(rows, main_rows, a.out, nuts_rows, rhat=(float(a.c2_strength) == 1.0)); fig_verdict(main_rows, a.out); fig_models(main_rows, a.out); fig_snr(rows, a.out); fig_m0(main_rows, a.out); fig_homog(homog, a.out)
     if not a.no_sim:
-        fig_sim_eeg(a.out)
+        fig_sim_eeg(a.out, n_electrodes=a.electrodes, c2_strength=a.c2_strength)
     print(f"{len(rows)} rows ({len(main_rows)} in the main matrix: n_times {ref['n_times']}, snr {ref['snr']}) -> {a.out}")
 
 

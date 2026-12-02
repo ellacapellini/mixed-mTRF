@@ -10,6 +10,9 @@ set -u
 cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 P3=${P3:-data/erpcore/P3}; N400=${N400:-data/erpcore/N400}; REPS=${REPS:-3}
+# NUTS inside the calibrated grid costs ~1 h per C2 fit per dataset (about 2 days per task): default OFF.  R-hat is reported from the real-data fit (above) and from the synthetic grid.
+# NUTS_REC=1 turns it on for the BM-C2 generator only (about 7 h per task):  NUTS_REC=1 bash scripts/run_mac_erpcore7.sh
+REC_NUTS=""; [ "${NUTS_REC:-0}" = "1" ] && REC_NUTS="--nuts --nuts-reps 1 --nuts-gens BM-C2 --draws 300 --tune 300 --chains 4"
 mkdir -p results/erpcore7 results/erpcore7rec
 for T in P3 N400; do
   R=$P3; [ $T = N400 ] && R=$N400; t=$(echo $T | tr 'A-Z' 'a-z')
@@ -21,7 +24,7 @@ if [ "${SKIP_REC:-0}" != "1" ]; then
   for T in P3 N400; do
     R=$P3; [ $T = N400 ] && R=$N400; t=$(echo $T | tr 'A-Z' 'a-z')
     python -m mixed_trf erpcore7rec --root $R --task $T --max-subjects 40 --reps $REPS --starts 1 \
-        --nuts --nuts-reps 1 --draws 300 --tune 300 --chains 4 --out results/erpcore7rec/${t}_40.jsonl
+        --skip-existing $REC_NUTS --out results/erpcore7rec/${t}_40.jsonl
   done
   python -m mixed_trf plot-erpcore7rec --glob 'results/erpcore7rec/*_40.jsonl' --out figures/erpcore7rec
 fi

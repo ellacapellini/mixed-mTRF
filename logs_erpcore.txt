@@ -71,3 +71,625 @@ Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws tota
 Initializing NUTS using jitter+adapt_diag...
 Multiprocess sampling (4 chains in 4 jobs)
 NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 7230 seconds.
+  k=40 rep=0 BSE-C2: within r 0.1776
+  k=5 rep=0 mTRF: within r 0.2055, unseen-subject r 0.1215
+  k=5 rep=0 A-C1: within r 0.2517, unseen-subject r 0.1235
+  k=5 rep=0 A-C2: within r 0.2623, unseen-subject r 0.1225
+  k=5 rep=0 BM-C1: within r 0.2635, unseen-subject r 0.1229
+  k=5 rep=0 BM-C2: within r 0.2635, unseen-subject r 0.1234
+  k=5 rep=0 BSE-C1: within r 0.2632, unseen-subject r 0.1225
+  k=5 rep=0 BSE-C2: within r 0.2635, unseen-subject r 0.1214
+  k=5 rep=1 mTRF: within r 0.2109, unseen-subject r 0.1153
+  k=5 rep=1 A-C1: within r 0.2585, unseen-subject r 0.1189
+  k=5 rep=1 A-C2: within r 0.2659, unseen-subject r 0.1181
+  k=5 rep=1 BM-C1: within r 0.2671, unseen-subject r 0.1183
+  k=5 rep=1 BM-C2: within r 0.2673, unseen-subject r 0.1190
+  k=5 rep=1 BSE-C1: within r 0.2667, unseen-subject r 0.1183
+  k=5 rep=1 BSE-C2: within r 0.2671, unseen-subject r 0.1187
+  k=5 rep=2 mTRF: within r 0.2000, unseen-subject r 0.0938
+  k=5 rep=2 A-C1: within r 0.2275, unseen-subject r 0.0997
+  k=5 rep=2 A-C2: within r 0.2329, unseen-subject r 0.0972
+  k=5 rep=2 BM-C1: within r 0.2341, unseen-subject r 0.0974
+  k=5 rep=2 BM-C2: within r 0.2342, unseen-subject r 0.0980
+  k=5 rep=2 BSE-C1: within r 0.2339, unseen-subject r 0.0974
+  k=5 rep=2 BSE-C2: within r 0.2341, unseen-subject r 0.0977
+  k=5 rep=3 mTRF: within r 0.1320, unseen-subject r 0.1191
+  k=5 rep=3 A-C1: within r 0.1493, unseen-subject r 0.1200
+  k=5 rep=3 A-C2: within r 0.1587, unseen-subject r 0.1195
+  k=5 rep=3 BM-C1: within r 0.1620, unseen-subject r 0.1193
+  k=5 rep=3 BM-C2: within r 0.1621, unseen-subject r 0.1195
+  k=5 rep=3 BSE-C1: within r 0.1625, unseen-subject r 0.1191
+  k=5 rep=3 BSE-C2: within r 0.1627, unseen-subject r 0.1187
+  k=5 rep=4 mTRF: within r 0.0715, unseen-subject r 0.1167
+  k=5 rep=4 A-C1: within r 0.0572, unseen-subject r 0.1190
+  k=5 rep=4 A-C2: within r 0.0632, unseen-subject r 0.1189
+  k=5 rep=4 BM-C1: within r 0.0584, unseen-subject r 0.1191
+  k=5 rep=4 BM-C2: within r 0.0585, unseen-subject r 0.1193
+  k=5 rep=4 BSE-C1: within r 0.0582, unseen-subject r 0.1189
+  k=5 rep=4 BSE-C2: within r 0.0582, unseen-subject r 0.1190
+  k=10 rep=0 mTRF: within r 0.1629, unseen-subject r 0.1089
+  k=10 rep=0 A-C1: within r 0.2013, unseen-subject r 0.1114
+  k=10 rep=0 A-C2: within r 0.2104, unseen-subject r 0.1120
+  k=10 rep=0 BM-C1: within r 0.2093, unseen-subject r 0.1123
+  k=10 rep=0 BM-C2: within r 0.2096, unseen-subject r 0.1121
+  k=10 rep=0 BSE-C1: within r 0.2094, unseen-subject r 0.1122
+  k=10 rep=0 BSE-C2: within r 0.2097, unseen-subject r 0.1120
+  k=10 rep=1 mTRF: within r 0.1669, unseen-subject r 0.1179
+  k=10 rep=1 A-C1: within r 0.1909, unseen-subject r 0.1211
+  k=10 rep=1 A-C2: within r 0.1960, unseen-subject r 0.1211
+  k=10 rep=1 BM-C1: within r 0.1961, unseen-subject r 0.1211
+  k=10 rep=1 BM-C2: within r 0.1962, unseen-subject r 0.1211
+  k=10 rep=1 BSE-C1: within r 0.1961, unseen-subject r 0.1211
+  k=10 rep=1 BSE-C2: within r 0.1962, unseen-subject r 0.1211
+  k=10 rep=2 mTRF: within r 0.1523, unseen-subject r 0.1053
+  k=10 rep=2 A-C1: within r 0.1628, unseen-subject r 0.1087
+  k=10 rep=2 A-C2: within r 0.1676, unseen-subject r 0.1088
+  k=10 rep=2 BM-C1: within r 0.1659, unseen-subject r 0.1092
+  k=10 rep=2 BM-C2: within r 0.1660, unseen-subject r 0.1094
+  k=10 rep=2 BSE-C1: within r 0.1660, unseen-subject r 0.1092
+  k=10 rep=2 BSE-C2: within r 0.1660, unseen-subject r 0.1094
+  k=10 rep=3 mTRF: within r 0.1883, unseen-subject r 0.1053
+  k=10 rep=3 A-C1: within r 0.2052, unseen-subject r 0.1097
+  k=10 rep=3 A-C2: within r 0.2117, unseen-subject r 0.1096
+  k=10 rep=3 BM-C1: within r 0.2115, unseen-subject r 0.1097
+  k=10 rep=3 BM-C2: within r 0.2116, unseen-subject r 0.1103
+  k=10 rep=3 BSE-C1: within r 0.2116, unseen-subject r 0.1097
+  k=10 rep=3 BSE-C2: within r 0.2116, unseen-subject r 0.1102
+  k=10 rep=4 mTRF: within r 0.1498, unseen-subject r 0.1160
+  k=10 rep=4 A-C1: within r 0.1709, unseen-subject r 0.1195
+  k=10 rep=4 A-C2: within r 0.1793, unseen-subject r 0.1194
+  k=10 rep=4 BM-C1: within r 0.1778, unseen-subject r 0.1195
+  k=10 rep=4 BM-C2: within r 0.1779, unseen-subject r 0.1190
+  k=10 rep=4 BSE-C1: within r 0.1781, unseen-subject r 0.1194
+  k=10 rep=4 BSE-C2: within r 0.1779, unseen-subject r 0.1189
+  k=15 rep=0 mTRF: within r 0.1387, unseen-subject r 0.1173
+  k=15 rep=0 A-C1: within r 0.1648, unseen-subject r 0.1202
+  k=15 rep=0 A-C2: within r 0.1733, unseen-subject r 0.1194
+  k=15 rep=0 BM-C1: within r 0.1723, unseen-subject r 0.1192
+  k=15 rep=0 BM-C2: within r 0.1724, unseen-subject r 0.1196
+  k=15 rep=0 BSE-C1: within r 0.1725, unseen-subject r 0.1192
+  k=15 rep=0 BSE-C2: within r 0.1725, unseen-subject r 0.1192
+  k=15 rep=1 mTRF: within r 0.1637, unseen-subject r 0.1178
+  k=15 rep=1 A-C1: within r 0.1848, unseen-subject r 0.1203
+  k=15 rep=1 A-C2: within r 0.1883, unseen-subject r 0.1208
+  k=15 rep=1 BM-C1: within r 0.1871, unseen-subject r 0.1208
+  k=15 rep=1 BM-C2: within r 0.1873, unseen-subject r 0.1209
+  k=15 rep=1 BSE-C1: within r 0.1872, unseen-subject r 0.1207
+  k=15 rep=1 BSE-C2: within r 0.1874, unseen-subject r 0.1208
+  k=15 rep=2 mTRF: within r 0.1559, unseen-subject r 0.1078
+  k=15 rep=2 A-C1: within r 0.1829, unseen-subject r 0.1115
+  k=15 rep=2 A-C2: within r 0.1872, unseen-subject r 0.1114
+  k=15 rep=2 BM-C1: within r 0.1855, unseen-subject r 0.1115
+  k=15 rep=2 BM-C2: within r 0.1856, unseen-subject r 0.1117
+  k=15 rep=2 BSE-C1: within r 0.1855, unseen-subject r 0.1115
+  k=15 rep=2 BSE-C2: within r 0.1857, unseen-subject r 0.1117
+  k=15 rep=3 mTRF: within r 0.1519, unseen-subject r 0.1065
+  k=15 rep=3 A-C1: within r 0.1728, unseen-subject r 0.1105
+  k=15 rep=3 A-C2: within r 0.1745, unseen-subject r 0.1103
+  k=15 rep=3 BM-C1: within r 0.1727, unseen-subject r 0.1104
+  k=15 rep=3 BM-C2: within r 0.1730, unseen-subject r 0.1104
+  k=15 rep=3 BSE-C1: within r 0.1729, unseen-subject r 0.1103
+  k=15 rep=3 BSE-C2: within r 0.1730, unseen-subject r 0.1103
+  k=15 rep=4 mTRF: within r 0.1496, unseen-subject r 0.1053
+  k=15 rep=4 A-C1: within r 0.1721, unseen-subject r 0.1099
+  k=15 rep=4 A-C2: within r 0.1751, unseen-subject r 0.1096
+  k=15 rep=4 BM-C1: within r 0.1745, unseen-subject r 0.1098
+  k=15 rep=4 BM-C2: within r 0.1745, unseen-subject r 0.1097
+  k=15 rep=4 BSE-C1: within r 0.1747, unseen-subject r 0.1097
+  k=15 rep=4 BSE-C2: within r 0.1746, unseen-subject r 0.1096
+  k=20 rep=0 mTRF: within r 0.1624, unseen-subject r 0.1160
+  k=20 rep=0 A-C1: within r 0.2004, unseen-subject r 0.1185
+  k=20 rep=0 A-C2: within r 0.2050, unseen-subject r 0.1187
+  k=20 rep=0 BM-C1: within r 0.2050, unseen-subject r 0.1188
+  k=20 rep=0 BM-C2: within r 0.2052, unseen-subject r 0.1189
+  k=20 rep=0 BSE-C1: within r 0.2051, unseen-subject r 0.1187
+  k=20 rep=0 BSE-C2: within r 0.2053, unseen-subject r 0.1188
+  k=20 rep=1 mTRF: within r 0.1638, unseen-subject r 0.1154
+  k=20 rep=1 A-C1: within r 0.1910, unseen-subject r 0.1181
+  k=20 rep=1 A-C2: within r 0.1945, unseen-subject r 0.1182
+  k=20 rep=1 BM-C1: within r 0.1946, unseen-subject r 0.1183
+  k=20 rep=1 BM-C2: within r 0.1947, unseen-subject r 0.1184
+  k=20 rep=1 BSE-C1: within r 0.1946, unseen-subject r 0.1182
+  k=20 rep=1 BSE-C2: within r 0.1947, unseen-subject r 0.1183
+  k=20 rep=2 mTRF: within r 0.1550, unseen-subject r 0.1086
+  k=20 rep=2 A-C1: within r 0.1742, unseen-subject r 0.1122
+  k=20 rep=2 A-C2: within r 0.1792, unseen-subject r 0.1124
+  k=20 rep=2 BM-C1: within r 0.1784, unseen-subject r 0.1125
+  k=20 rep=2 BM-C2: within r 0.1785, unseen-subject r 0.1126
+  k=20 rep=2 BSE-C1: within r 0.1786, unseen-subject r 0.1125
+  k=20 rep=2 BSE-C2: within r 0.1786, unseen-subject r 0.1125
+  k=20 rep=3 mTRF: within r 0.1721, unseen-subject r 0.1180
+  k=20 rep=3 A-C1: within r 0.2004, unseen-subject r 0.1208
+  k=20 rep=3 A-C2: within r 0.2106, unseen-subject r 0.1203
+  k=20 rep=3 BM-C1: within r 0.2106, unseen-subject r 0.1203
+  k=20 rep=3 BM-C2: within r 0.2107, unseen-subject r 0.1205
+  k=20 rep=3 BSE-C1: within r 0.2108, unseen-subject r 0.1203
+  k=20 rep=3 BSE-C2: within r 0.2107, unseen-subject r 0.1204
+  k=20 rep=4 mTRF: within r 0.1511, unseen-subject r 0.1150
+  k=20 rep=4 A-C1: within r 0.1761, unseen-subject r 0.1174
+  k=20 rep=4 A-C2: within r 0.1849, unseen-subject r 0.1167
+  k=20 rep=4 BM-C1: within r 0.1839, unseen-subject r 0.1166
+  k=20 rep=4 BM-C2: within r 0.1840, unseen-subject r 0.1169
+  k=20 rep=4 BSE-C1: within r 0.1842, unseen-subject r 0.1166
+  k=20 rep=4 BSE-C2: within r 0.1841, unseen-subject r 0.1168
+  k=30 rep=0 mTRF: within r 0.1546, unseen-subject r 0.1131
+  k=30 rep=0 A-C1: within r 0.1826, unseen-subject r 0.1161
+  k=30 rep=0 A-C2: within r 0.1895, unseen-subject r 0.1159
+  k=30 rep=0 BM-C1: within r 0.1893, unseen-subject r 0.1161
+  k=30 rep=0 BM-C2: within r 0.1893, unseen-subject r 0.1162
+  k=30 rep=0 BSE-C1: within r 0.1894, unseen-subject r 0.1160
+  k=30 rep=0 BSE-C2: within r 0.1894, unseen-subject r 0.1160
+processed sub-001
+processed sub-002
+processed sub-003
+processed sub-004
+processed sub-005
+processed sub-006
+processed sub-007
+processed sub-008
+processed sub-009
+processed sub-010
+processed sub-011
+processed sub-012
+processed sub-013
+processed sub-014
+processed sub-015
+processed sub-016
+processed sub-017
+processed sub-018
+processed sub-019
+processed sub-020
+processed sub-021
+processed sub-022
+processed sub-023
+processed sub-024
+processed sub-025
+processed sub-026
+processed sub-027
+processed sub-028
+processed sub-029
+processed sub-030
+processed sub-031
+processed sub-032
+processed sub-033
+processed sub-034
+processed sub-035
+processed sub-036
+processed sub-037
+processed sub-038
+processed sub-039
+processed sub-040
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_ridge_sd]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 0 seconds.
+  k=40 rep=0 mTRF: within r 0.1284
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, kappa]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 121 seconds.
+  k=40 rep=0 A-C1: within r 0.1480
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 121 seconds.
+  k=40 rep=0 A-C2: within r 0.1517
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 526 seconds.
+  k=40 rep=0 BM-C1: within r 0.1495
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 8299 seconds.
+  k=40 rep=0 BM-C2: within r 0.1497
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 534 seconds.
+  k=40 rep=0 BSE-C1: within r 0.1507
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 500 tune and 500 draw iterations (2_000 + 2_000 draws total) took 7731 seconds.
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+  k=40 rep=0 BSE-C2: within r 0.1500
+  k=5 rep=0 mTRF: within r 0.1704, unseen-subject r 0.1220
+  k=5 rep=0 A-C1: within r 0.1857, unseen-subject r 0.1236
+  k=5 rep=0 A-C2: within r 0.2273, unseen-subject r 0.1308
+  k=5 rep=0 BM-C1: within r 0.2275, unseen-subject r 0.1312
+  k=5 rep=0 BM-C2: within r 0.2276, unseen-subject r 0.1304
+  k=5 rep=0 BSE-C1: within r 0.2274, unseen-subject r 0.1311
+  k=5 rep=0 BSE-C2: within r 0.2276, unseen-subject r 0.1310
+  k=5 rep=1 mTRF: within r 0.1719, unseen-subject r 0.1171
+  k=5 rep=1 A-C1: within r 0.1896, unseen-subject r 0.1177
+  k=5 rep=1 A-C2: within r 0.2130, unseen-subject r 0.1263
+  k=5 rep=1 BM-C1: within r 0.2117, unseen-subject r 0.1263
+  k=5 rep=1 BM-C2: within r 0.2119, unseen-subject r 0.1264
+  k=5 rep=1 BSE-C1: within r 0.2117, unseen-subject r 0.1262
+  k=5 rep=1 BSE-C2: within r 0.2119, unseen-subject r 0.1264
+  k=5 rep=2 mTRF: within r 0.1650, unseen-subject r 0.1194
+  k=5 rep=2 A-C1: within r 0.1786, unseen-subject r 0.1213
+  k=5 rep=2 A-C2: within r 0.1972, unseen-subject r 0.1291
+  k=5 rep=2 BM-C1: within r 0.1964, unseen-subject r 0.1291
+  k=5 rep=2 BM-C2: within r 0.1966, unseen-subject r 0.1293
+  k=5 rep=2 BSE-C1: within r 0.1963, unseen-subject r 0.1292
+  k=5 rep=2 BSE-C2: within r 0.1966, unseen-subject r 0.1293
+  k=5 rep=3 mTRF: within r 0.1072, unseen-subject r 0.1261
+  k=5 rep=3 A-C1: within r 0.1066, unseen-subject r 0.1263
+  k=5 rep=3 A-C2: within r 0.1158, unseen-subject r 0.1317
+  k=5 rep=3 BM-C1: within r 0.1102, unseen-subject r 0.1323
+  k=5 rep=3 BM-C2: within r 0.1103, unseen-subject r 0.1319
+  k=5 rep=3 BSE-C1: within r 0.1105, unseen-subject r 0.1321
+  k=5 rep=3 BSE-C2: within r 0.1104, unseen-subject r 0.1320
+  k=5 rep=4 mTRF: within r 0.1198, unseen-subject r 0.1192
+  k=5 rep=4 A-C1: within r 0.1379, unseen-subject r 0.1203
+  k=5 rep=4 A-C2: within r 0.1384, unseen-subject r 0.1254
+  k=5 rep=4 BM-C1: within r 0.1304, unseen-subject r 0.1248
+  k=5 rep=4 BM-C2: within r 0.1166, unseen-subject r 0.1258
+  k=5 rep=4 BSE-C1: within r 0.1337, unseen-subject r 0.1242
+  k=5 rep=4 BSE-C2: within r 0.1338, unseen-subject r 0.1235
+  k=10 rep=0 mTRF: within r 0.1367, unseen-subject r 0.1263
+  k=10 rep=0 A-C1: within r 0.1497, unseen-subject r 0.1274
+  k=10 rep=0 A-C2: within r 0.1491, unseen-subject r 0.1344
+  k=10 rep=0 BM-C1: within r 0.1538, unseen-subject r 0.1347
+  k=10 rep=0 BM-C2: within r 0.1538, unseen-subject r 0.1344
+  k=10 rep=0 BSE-C1: within r 0.1547, unseen-subject r 0.1345
+  k=10 rep=0 BSE-C2: within r 0.1541, unseen-subject r 0.1341
+  k=10 rep=1 mTRF: within r 0.1428, unseen-subject r 0.1208
+  k=10 rep=1 A-C1: within r 0.1682, unseen-subject r 0.1219
+  k=10 rep=1 A-C2: within r 0.1818, unseen-subject r 0.1296
+  k=10 rep=1 BM-C1: within r 0.1792, unseen-subject r 0.1297
+  k=10 rep=1 BM-C2: within r 0.1793, unseen-subject r 0.1297
+  k=10 rep=1 BSE-C1: within r 0.1790, unseen-subject r 0.1296
+  k=10 rep=1 BSE-C2: within r 0.1794, unseen-subject r 0.1296
+  k=10 rep=2 mTRF: within r 0.1165, unseen-subject r 0.1255
+  k=10 rep=2 A-C1: within r 0.1383, unseen-subject r 0.1258
+  k=10 rep=2 A-C2: within r 0.1532, unseen-subject r 0.1326
+  k=10 rep=2 BM-C1: within r 0.1503, unseen-subject r 0.1331
+  k=10 rep=2 BM-C2: within r 0.1505, unseen-subject r 0.1325
+  k=10 rep=2 BSE-C1: within r 0.1502, unseen-subject r 0.1328
+  k=10 rep=2 BSE-C2: within r 0.1505, unseen-subject r 0.1322
+  k=10 rep=3 mTRF: within r 0.1461, unseen-subject r 0.1245
+  k=10 rep=3 A-C1: within r 0.1715, unseen-subject r 0.1258
+  k=10 rep=3 A-C2: within r 0.1763, unseen-subject r 0.1326
+  k=10 rep=3 BM-C1: within r 0.1745, unseen-subject r 0.1325
+  k=10 rep=3 BM-C2: within r 0.1746, unseen-subject r 0.1324
+  k=10 rep=3 BSE-C1: within r 0.1745, unseen-subject r 0.1324
+  k=10 rep=3 BSE-C2: within r 0.1746, unseen-subject r 0.1323
+  k=10 rep=4 mTRF: within r 0.1034, unseen-subject r 0.1198
+  k=10 rep=4 A-C1: within r 0.1210, unseen-subject r 0.1219
+  k=10 rep=4 A-C2: within r 0.1141, unseen-subject r 0.1281
+  k=10 rep=4 BM-C1: within r 0.1149, unseen-subject r 0.1285
+  k=10 rep=4 BM-C2: within r 0.1152, unseen-subject r 0.1279
+  k=10 rep=4 BSE-C1: within r 0.1165, unseen-subject r 0.1272
+  k=10 rep=4 BSE-C2: within r 0.1156, unseen-subject r 0.1275
+  k=15 rep=0 mTRF: within r 0.1311, unseen-subject r 0.1244
+  k=15 rep=0 A-C1: within r 0.1633, unseen-subject r 0.1262
+  k=15 rep=0 A-C2: within r 0.1703, unseen-subject r 0.1320
+  k=15 rep=0 BM-C1: within r 0.1714, unseen-subject r 0.1323
+  k=15 rep=0 BM-C2: within r 0.1717, unseen-subject r 0.1322
+  k=15 rep=0 BSE-C1: within r 0.1729, unseen-subject r 0.1322
+  k=15 rep=0 BSE-C2: within r 0.1723, unseen-subject r 0.1321
+  k=15 rep=1 mTRF: within r 0.1321, unseen-subject r 0.1250
+  k=15 rep=1 A-C1: within r 0.1525, unseen-subject r 0.1262
+  k=15 rep=1 A-C2: within r 0.1543, unseen-subject r 0.1341
+  k=15 rep=1 BM-C1: within r 0.1499, unseen-subject r 0.1342
+  k=15 rep=1 BM-C2: within r 0.1504, unseen-subject r 0.1341
+  k=15 rep=1 BSE-C1: within r 0.1524, unseen-subject r 0.1341
+  k=15 rep=1 BSE-C2: within r 0.1509, unseen-subject r 0.1340
+  k=15 rep=2 mTRF: within r 0.1239, unseen-subject r 0.1251
+  k=15 rep=2 A-C1: within r 0.1468, unseen-subject r 0.1256
+  k=15 rep=2 A-C2: within r 0.1566, unseen-subject r 0.1323
+  k=15 rep=2 BM-C1: within r 0.1528, unseen-subject r 0.1326
+  k=15 rep=2 BM-C2: within r 0.1524, unseen-subject r 0.1324
+  k=15 rep=2 BSE-C1: within r 0.1549, unseen-subject r 0.1324
+  k=15 rep=2 BSE-C2: within r 0.1527, unseen-subject r 0.1323
+  k=15 rep=3 mTRF: within r 0.1289, unseen-subject r 0.1255
+  k=15 rep=3 A-C1: within r 0.1526, unseen-subject r 0.1260
+  k=15 rep=3 A-C2: within r 0.1488, unseen-subject r 0.1327
+  k=15 rep=3 BM-C1: within r 0.1447, unseen-subject r 0.1328
+  k=15 rep=3 BM-C2: within r 0.1451, unseen-subject r 0.1325
+  k=15 rep=3 BSE-C1: within r 0.1472, unseen-subject r 0.1327
+  k=15 rep=3 BSE-C2: within r 0.1456, unseen-subject r 0.1324
+  k=15 rep=4 mTRF: within r 0.1181, unseen-subject r 0.1242
+  k=15 rep=4 A-C1: within r 0.1449, unseen-subject r 0.1257
+  k=15 rep=4 A-C2: within r 0.1440, unseen-subject r 0.1333
+  k=15 rep=4 BM-C1: within r 0.1391, unseen-subject r 0.1336
+  k=15 rep=4 BM-C2: within r 0.1393, unseen-subject r 0.1335
+  k=15 rep=4 BSE-C1: within r 0.1394, unseen-subject r 0.1335
+  k=15 rep=4 BSE-C2: within r 0.1394, unseen-subject r 0.1334
+  k=20 rep=0 mTRF: within r 0.1193, unseen-subject r 0.1252
+  k=20 rep=0 A-C1: within r 0.1399, unseen-subject r 0.1264
+  k=20 rep=0 A-C2: within r 0.1449, unseen-subject r 0.1317
+  k=20 rep=0 BM-C1: within r 0.1419, unseen-subject r 0.1319
+  k=20 rep=0 BM-C2: within r 0.1420, unseen-subject r 0.1317
+  k=20 rep=0 BSE-C1: within r 0.1422, unseen-subject r 0.1318
+  k=20 rep=0 BSE-C2: within r 0.1421, unseen-subject r 0.1317
+  k=20 rep=1 mTRF: within r 0.1445, unseen-subject r 0.1256
+  k=20 rep=1 A-C1: within r 0.1642, unseen-subject r 0.1270
+  k=20 rep=1 A-C2: within r 0.1675, unseen-subject r 0.1336
+  k=20 rep=1 BM-C1: within r 0.1624, unseen-subject r 0.1338
+  k=20 rep=1 BM-C2: within r 0.1624, unseen-subject r 0.1337
+  k=20 rep=1 BSE-C1: within r 0.1640, unseen-subject r 0.1337
+  k=20 rep=1 BSE-C2: within r 0.1628, unseen-subject r 0.1336
+  k=20 rep=2 mTRF: within r 0.1242, unseen-subject r 0.1264
+  k=20 rep=2 A-C1: within r 0.1435, unseen-subject r 0.1272
+  k=20 rep=2 A-C2: within r 0.1436, unseen-subject r 0.1347
+  k=20 rep=2 BM-C1: within r 0.1369, unseen-subject r 0.1349
+  k=20 rep=2 BM-C2: within r 0.1369, unseen-subject r 0.1348
+  k=20 rep=2 BSE-C1: within r 0.1385, unseen-subject r 0.1348
+  k=20 rep=2 BSE-C2: within r 0.1373, unseen-subject r 0.1347
+  k=20 rep=3 mTRF: within r 0.1384, unseen-subject r 0.1256
+  k=20 rep=3 A-C1: within r 0.1609, unseen-subject r 0.1270
+  k=20 rep=3 A-C2: within r 0.1699, unseen-subject r 0.1341
+  k=20 rep=3 BM-C1: within r 0.1722, unseen-subject r 0.1343
+  k=20 rep=3 BM-C2: within r 0.1725, unseen-subject r 0.1342
+  k=20 rep=3 BSE-C1: within r 0.1728, unseen-subject r 0.1342
+  k=20 rep=3 BSE-C2: within r 0.1728, unseen-subject r 0.1342
+  k=20 rep=4 mTRF: within r 0.1378, unseen-subject r 0.1255
+  k=20 rep=4 A-C1: within r 0.1605, unseen-subject r 0.1268
+  k=20 rep=4 A-C2: within r 0.1603, unseen-subject r 0.1323
+  k=20 rep=4 BM-C1: within r 0.1580, unseen-subject r 0.1327
+  k=20 rep=4 BM-C2: within r 0.1584, unseen-subject r 0.1324
+  k=20 rep=4 BSE-C1: within r 0.1595, unseen-subject r 0.1325
+  k=20 rep=4 BSE-C2: within r 0.1590, unseen-subject r 0.1323
+  k=30 rep=0 mTRF: within r 0.1290, unseen-subject r 0.1262
+  k=30 rep=0 A-C1: within r 0.1505, unseen-subject r 0.1273
+  k=30 rep=0 A-C2: within r 0.1529, unseen-subject r 0.1340
+  k=30 rep=0 BM-C1: within r 0.1500, unseen-subject r 0.1342
+  k=30 rep=0 BM-C2: within r 0.1504, unseen-subject r 0.1341
+  k=30 rep=0 BSE-C1: within r 0.1513, unseen-subject r 0.1341
+  k=30 rep=0 BSE-C2: within r 0.1508, unseen-subject r 0.1340
+-> figures/erpcore7
+pass 1 sub-001
+pass 1 sub-002
+pass 1 sub-003
+pass 1 sub-004
+pass 1 sub-005
+pass 1 sub-006
+pass 1 sub-007
+pass 1 sub-008
+pass 1 sub-009
+pass 1 sub-010
+pass 1 sub-011
+pass 1 sub-012
+pass 1 sub-013
+pass 1 sub-014
+pass 1 sub-015
+pass 1 sub-016
+pass 1 sub-017
+pass 1 sub-018
+pass 1 sub-019
+pass 1 sub-020
+pass 1 sub-021
+pass 1 sub-022
+pass 1 sub-023
+pass 1 sub-024
+pass 1 sub-025
+pass 1 sub-026
+pass 1 sub-027
+pass 1 sub-028
+pass 1 sub-029
+pass 1 sub-030
+pass 1 sub-031
+pass 1 sub-032
+pass 1 sub-033
+pass 1 sub-034
+pass 1 sub-035
+pass 1 sub-036
+pass 1 sub-037
+pass 1 sub-038
+pass 1 sub-039
+pass 1 sub-040
+  generator mTRF fitted to the real P3 data (0s)
+  generator A-C1 fitted to the real P3 data (59s)
+  generator A-C2 fitted to the real P3 data (8s)
+  generator BM-C1 fitted to the real P3 data (8s)
+  generator BM-C2 fitted to the real P3 data (15s)
+  generator BSE-C1 fitted to the real P3 data (10s)
+  generator BSE-C2 fitted to the real P3 data (16s)
+pass 2 sub-001
+pass 2 sub-002
+pass 2 sub-003
+pass 2 sub-004
+pass 2 sub-005
+pass 2 sub-006
+pass 2 sub-007
+pass 2 sub-008
+pass 2 sub-009
+pass 2 sub-010
+pass 2 sub-011
+pass 2 sub-012
+pass 2 sub-013
+pass 2 sub-014
+pass 2 sub-015
+pass 2 sub-016
+pass 2 sub-017
+pass 2 sub-018
+pass 2 sub-019
+pass 2 sub-020
+pass 2 sub-021
+pass 2 sub-022
+pass 2 sub-023
+pass 2 sub-024
+pass 2 sub-025
+pass 2 sub-026
+pass 2 sub-027
+pass 2 sub-028
+pass 2 sub-029
+pass 2 sub-030
+pass 2 sub-031
+pass 2 sub-032
+pass 2 sub-033
+pass 2 sub-034
+pass 2 sub-035
+pass 2 sub-036
+pass 2 sub-037
+pass 2 sub-038
+pass 2 sub-039
+pass 2 sub-040
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_ridge_sd]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 0 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator mTRF rep 0 <- mTRF: heldout ll -1.40324 r 0.1296 (1s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, kappa]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 127 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator mTRF rep 0 <- A-C1: heldout ll -1.40325 r 0.1296 (285s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 76 seconds.
+  P3 generator mTRF rep 0 <- A-C2: heldout ll -1.40325 r 0.1296 (188s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 487 seconds.
+  P3 generator mTRF rep 0 <- BM-C1: heldout ll -1.40323 r 0.1298 (616s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 3327 seconds.
+  P3 generator mTRF rep 0 <- BM-C2: heldout ll -1.40323 r 0.1298 (3485s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 666 seconds.
+  P3 generator mTRF rep 0 <- BSE-C1: heldout ll -1.40326 r 0.1296 (814s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 3874 seconds.
+There were 29 divergences after tuning. Increase `target_accept` or reparameterize.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator mTRF rep 0 <- BSE-C2: heldout ll -1.40324 r 0.1298 (4057s)
+P3 mTRF rep 0: argmax -> BM-C1, parsimony -> BM-C1  [160 min]
+  P3 generator mTRF rep 1 <- mTRF: heldout ll -1.40026 r 0.1327 (0s)
+  P3 generator mTRF rep 1 <- A-C1: heldout ll -1.40027 r 0.1327 (101s)
+  P3 generator mTRF rep 1 <- A-C2: heldout ll -1.40027 r 0.1327 (61s)
+  P3 generator mTRF rep 1 <- BM-C1: heldout ll -1.40025 r 0.1329 (65s)
+  P3 generator mTRF rep 1 <- BM-C2: heldout ll -1.40025 r 0.1329 (75s)
+  P3 generator mTRF rep 1 <- BSE-C1: heldout ll -1.40026 r 0.1328 (67s)
+  P3 generator mTRF rep 1 <- BSE-C2: heldout ll -1.40025 r 0.1329 (83s)
+P3 mTRF rep 1: argmax -> BM-C1, parsimony -> BM-C1  [167 min]
+  P3 generator mTRF rep 2 <- mTRF: heldout ll -1.39895 r 0.1324 (0s)
+  P3 generator mTRF rep 2 <- A-C1: heldout ll -1.39893 r 0.1326 (121s)
+  P3 generator mTRF rep 2 <- A-C2: heldout ll -1.39892 r 0.1326 (71s)
+  P3 generator mTRF rep 2 <- BM-C1: heldout ll -1.39893 r 0.1326 (76s)
+  P3 generator mTRF rep 2 <- BM-C2: heldout ll -1.39893 r 0.1326 (90s)
+  P3 generator mTRF rep 2 <- BSE-C1: heldout ll -1.39895 r 0.1324 (82s)
+  P3 generator mTRF rep 2 <- BSE-C2: heldout ll -1.39893 r 0.1326 (95s)
+P3 mTRF rep 2: argmax -> A-C2, parsimony -> A-C2  [176 min]
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_ridge_sd]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 0 seconds.
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator A-C1 rep 0 <- mTRF: heldout ll -1.40650 r 0.1313 (4s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, kappa]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 113 seconds.
+  P3 generator A-C1 rep 0 <- A-C1: heldout ll -1.39814 r 0.1616 (494s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 86 seconds.
+  P3 generator A-C1 rep 0 <- A-C2: heldout ll -1.39836 r 0.1606 (352s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 364 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator A-C1 rep 0 <- BM-C1: heldout ll -1.39826 r 0.1611 (653s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 2890 seconds.
+  P3 generator A-C1 rep 0 <- BM-C2: heldout ll -1.39825 r 0.1611 (3236s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 378 seconds.
+  P3 generator A-C1 rep 0 <- BSE-C1: heldout ll -1.39829 r 0.1608 (701s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 2503 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator A-C1 rep 0 <- BSE-C2: heldout ll -1.39827 r 0.1610 (2855s)
+P3 A-C1 rep 0: argmax -> A-C1, parsimony -> A-C1  [314 min]
+  P3 generator A-C1 rep 1 <- mTRF: heldout ll -1.40686 r 0.1368 (0s)
+  P3 generator A-C1 rep 1 <- A-C1: heldout ll -1.39864 r 0.1659 (181s)
+  P3 generator A-C1 rep 1 <- A-C2: heldout ll -1.39885 r 0.1647 (105s)
+  P3 generator A-C1 rep 1 <- BM-C1: heldout ll -1.39876 r 0.1654 (109s)
+  P3 generator A-C1 rep 1 <- BM-C2: heldout ll -1.39874 r 0.1655 (130s)
+  P3 generator A-C1 rep 1 <- BSE-C1: heldout ll -1.39879 r 0.1653 (120s)
+  P3 generator A-C1 rep 1 <- BSE-C2: heldout ll -1.39875 r 0.1654 (141s)
+P3 A-C1 rep 1: argmax -> A-C1, parsimony -> A-C1  [327 min]
+  P3 generator A-C1 rep 2 <- mTRF: heldout ll -1.40713 r 0.1343 (0s)
+  P3 generator A-C1 rep 2 <- A-C1: heldout ll -1.39839 r 0.1663 (222s)
+  P3 generator A-C1 rep 2 <- A-C2: heldout ll -1.39856 r 0.1650 (124s)
+  P3 generator A-C1 rep 2 <- BM-C1: heldout ll -1.39845 r 0.1660 (124s)
+  P3 generator A-C1 rep 2 <- BM-C2: heldout ll -1.39842 r 0.1660 (145s)
+  P3 generator A-C1 rep 2 <- BSE-C1: heldout ll -1.39848 r 0.1659 (127s)
+  P3 generator A-C1 rep 2 <- BSE-C2: heldout ll -1.39844 r 0.1659 (153s)
+P3 A-C1 rep 2: argmax -> A-C1, parsimony -> A-C1  [342 min]
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_ridge_sd]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 1 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator A-C2 rep 0 <- mTRF: heldout ll -1.40924 r 0.1272 (6s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, kappa]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 113 seconds.
+  P3 generator A-C2 rep 0 <- A-C1: heldout ll -1.40066 r 0.1612 (746s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 86 seconds.
+  P3 generator A-C2 rep 0 <- A-C2: heldout ll -1.39936 r 0.1690 (528s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 358 seconds.
+  P3 generator A-C2 rep 0 <- BM-C1: heldout ll -1.39924 r 0.1695 (834s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 3490 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+  P3 generator A-C2 rep 0 <- BM-C2: heldout ll -1.39920 r 0.1698 (4013s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 378 seconds.
+  P3 generator A-C2 rep 0 <- BSE-C1: heldout ll -1.39926 r 0.1694 (890s)
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [log_sd_pop0, log_sd_pat0, log_sd_pop1, log_sd_pat1, log_ell0, log_ell1, log_sd_popg, log_sd_patg, log_ell_g, log_ell_s]
+Sampling 4 chains for 300 tune and 300 draw iterations (1_200 + 1_200 draws total) took 4876 seconds.
+  P3 generator A-C2 rep 0 <- BSE-C2: heldout ll -1.39920 r 0.1698 (5425s)
+P3 A-C2 rep 0: argmax -> BM-C2, parsimony -> BM-C2  [550 min]
+  P3 generator A-C2 rep 1 <- mTRF: heldout ll -1.40798 r 0.1289 (0s)
+  P3 generator A-C2 rep 1 <- A-C1: heldout ll -1.39938 r 0.1628 (286s)
+  P3 generator A-C2 rep 1 <- A-C2: heldout ll -1.39819 r 0.1693 (167s)
+  P3 generator A-C2 rep 1 <- BM-C1: heldout ll -1.39803 r 0.1707 (175s)
+  P3 generator A-C2 rep 1 <- BM-C2: heldout ll -1.39803 r 0.1707 (198s)
+  P3 generator A-C2 rep 1 <- BSE-C1: heldout ll -1.39806 r 0.1705 (182s)
+  P3 generator A-C2 rep 1 <- BSE-C2: heldout ll -1.39803 r 0.1708 (193s)
+P3 A-C2 rep 1: argmax -> BM-C2, parsimony -> BM-C1  [570 min]
+  P3 generator A-C2 rep 2 <- mTRF: heldout ll -1.40737 r 0.1309 (0s)
+  P3 generator A-C2 rep 2 <- A-C1: heldout ll -1.39837 r 0.1648 (316s)
+  P3 generator A-C2 rep 2 <- A-C2: heldout ll -1.39697 r 0.1727 (176s)

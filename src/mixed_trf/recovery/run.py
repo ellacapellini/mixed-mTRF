@@ -43,17 +43,20 @@ def run(a):
     t0 = time.time()
     n_sim = max(a.n_times, a.sim_max_times or 0)
     taus, H, pats = simulate(a.gen, a.seed, n_patients=a.n_patients, n_electrodes=a.n_electrodes, n_times=n_sim, snr=a.snr,
-                               common_frac=a.common_frac, electrode_shift_sd=a.electrode_shift_sd, c2_strength=a.c2_strength)
-    if n_sim > a.n_times:             # PAIRED learning curves: every recording length is a prefix of the SAME simulated recording
-        for p_ in pats:
-            keep = p_["onsets"] + 81 < a.n_times
-            p_["onsets"], p_["z"], p_["y"] = p_["onsets"][keep], p_["z"][keep], p_["y"][:, :a.n_times]
+                               common_frac=a.common_frac, electrode_shift_sd=a.electrode_shift_sd, c2_strength=a.c2_strength, patient_scale=a.patient_scale, c2_mode=getattr(a, "c2_mode", "all"))
     knots = make_knots(pats, a.knots)
     pool = a.pool if a.pool != "auto" else ("mean" if a.common_frac > 0 else "sum")
-    st = build_stats(pats, len(taus), knots, a.n_times, n_patients=a.fit_patients, frac_train=a.frac_train, pool=pool)
+    if n_sim > a.n_times:
+        # PAIRED learning curves with a FIXED test set: the recording is always the full n_sim samples, the test block is its last 25 % in every job, and
+        # "recording length n_times" only limits how much of the training block (the first 75 %) is used.  Only the first two patients, who are in
+        # every fit, are scored, so the held-out data do not change with the number of fitted patients either.
+        st = build_stats(pats, len(taus), knots, n_sim, n_patients=a.fit_patients, frac_train=a.frac_train * a.n_times / n_sim, pool=pool)
+        st["eval_patients"] = min(2, len(st["n_te"]))
+    else:
+        st = build_stats(pats, len(taus), knots, a.n_times, n_patients=a.fit_patients, frac_train=a.frac_train, pool=pool)
     models = a.models.split(",") if a.models else FITTERS
     row = {"gen": a.gen, "seed": a.seed, "snr": a.snr, "n_patients": a.n_patients, "fit_patients": a.fit_patients or a.n_patients,
-           "n_electrodes": a.n_electrodes, "common_frac": a.common_frac, "pool": pool, "electrode_shift_sd": a.electrode_shift_sd, "c2_strength": a.c2_strength, "sim_max_times": a.sim_max_times, "n_times": a.n_times, "frac_train": a.frac_train, "knots": a.knots, "fitters": {}}
+           "n_electrodes": a.n_electrodes, "common_frac": a.common_frac, "pool": pool, "electrode_shift_sd": a.electrode_shift_sd, "c2_strength": a.c2_strength, "c2_mode": getattr(a, "c2_mode", "all"), "patient_scale": a.patient_scale, "sim_max_times": a.sim_max_times, "n_times": a.n_times, "frac_train": a.frac_train, "knots": a.knots, "fitters": {}}
     zi = [int(np.argmin(np.abs(Z_GRID - z))) for z in ZS]
     row["truth"] = {"taus": taus.tolist(), "z": ZS, "h": [H[i].tolist() for i in zi]}
     row["noise_free_patients"] = [int(len(p["onsets"])) for p in pats]
@@ -94,7 +97,9 @@ def build_parser():
     ap.add_argument("--electrode_shift_sd", type=float, default=0.0, help="per-electrode latency offset sd in ms (use ~10 with many electrodes)")
     ap.add_argument("--fit_patients", type=int, default=None)
     ap.add_argument("--frac_train", type=float, default=1.0)
+    ap.add_argument("--patient_scale", type=float, default=1.0, help="0 = all patients share gain and latency (the group mTRF is then the true model)")
     ap.add_argument("--pool", choices=["auto", "sum", "mean"], default="auto", help="electrodes: sum (independent noise) or mean channel (shared noise); auto = mean if common_frac > 0")
+    ap.add_argument("--c2_mode", choices=("all", "size"), default="all", help="all: strength scales size, lag shrinkage and amplitude growth; size: only the size")
     ap.add_argument("--c2_strength", type=float, default=1.0, help="scales the surprisal-by-shape interaction of the C2 generators (delta, gamma, sd)")
     ap.add_argument("--sim_max_times", type=int, default=None, help="simulate this many samples and use a prefix of n_times: paired recording-length axis")
     ap.add_argument("--knots", type=int, default=5)

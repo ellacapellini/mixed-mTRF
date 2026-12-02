@@ -240,11 +240,12 @@ def heldout_ll(res, st):
     """Mean held-out log-likelihood per sample (nats), averaged over patients weighted by n; plus per-patient values."""
     th, s = res["theta"], res["s"]
     per = []
-    for p in range(len(s)):
+    ne = int(st.get("eval_patients", len(s)))          # learning curves: score only the first ne patients, who are in EVERY fit (fixed test set)
+    for p in range(ne):
         A, b, yy, n = st["A_te"][p], st["b_te"][p], st["yty_te"][p], st["n_te"][p]
         ss = yy - 2 * th[p] @ b + th[p] @ A @ th[p]
         per.append(-0.5 * np.log(2 * np.pi * s[p] ** 2) - ss / (2 * s[p] ** 2 * n))
-    n_te = st["n_te"]
+    n_te = st["n_te"][:ne]
     return float(np.sum(np.array(per) * n_te) / n_te.sum()), per
 
 
@@ -252,7 +253,7 @@ def heldout_pearson(res, st):
     """Held-out Pearson r between the prediction X theta_p and y on the test block (both ~zero-mean after training-mean centring),
     averaged over patients -> (mean, per-patient list)."""
     th = res["theta"]; rs = []
-    for p in range(len(th)):
+    for p in range(int(st.get("eval_patients", len(th)))):
         A, b, yy = st["A_te"][p], st["b_te"][p], st["yty_te"][p]
         v = th[p] @ A @ th[p]
         rs.append(float(th[p] @ b / np.sqrt(max(v * yy, 1e-300))))

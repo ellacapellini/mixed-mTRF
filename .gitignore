@@ -9,3 +9,7 @@ logs/
 results/**/*.partial
 results/done/
 EOFdata/
+data/erpcore/
+__pycache__/
+*.pyc
+.venv/

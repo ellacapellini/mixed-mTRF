@@ -36,7 +36,7 @@ def _kern(kind, taus, ell):
     return K + (1e-4 if kind == "SE" or kind == "S" else 1e-6) * np.eye(len(taus))
 
 
-def true_surface(gen, taus, seed, *, ell=60.0, sd0=0.25, sd1=0.12, sdu=0.12, kappa=0.35, delta=-0.35, gamma=0.25, c2_strength=1.0):
+def true_surface(gen, taus, seed, *, ell=60.0, sd0=0.25, sd1=0.12, sdu=0.12, kappa=0.35, delta=-0.35, gamma=0.25, c2_strength=1.0, c2_mode="all"):
     """H[z_index, lag] on Z_GRID. Seeded by the generator NAME (not list position)."""
     rng = np.random.default_rng([seed, sum(map(ord, gen))])
     base = erp(taus, 0.0, effect_for("null"))
@@ -60,7 +60,10 @@ def true_surface(gen, taus, seed, *, ell=60.0, sd0=0.25, sd1=0.12, sdu=0.12, kap
     h1 = sd1 * C @ rng.normal(size=L)
     H = h0[None, :] + Z[:, None] * h1[None, :]
     if gen.endswith("C2"):
-        sdu, delta, gamma = sdu * c2_strength, delta * c2_strength, gamma * c2_strength     # c2_strength > 1: a bigger, more clearly non-linear surprisal-by-shape interaction
+        if c2_mode == "size":
+            sdu = sdu * c2_strength
+        else:
+            sdu, delta, gamma = sdu * c2_strength, delta * c2_strength, gamma * c2_strength     # c2_strength > 1: a bigger, more clearly non-linear surprisal-by-shape interaction
         xi = rng.normal(size=L)
         for i, z in enumerate(Z):
             Cz = np.linalg.cholesky(_kern(kind, taus, ell * np.exp(delta * z)))
@@ -68,18 +71,18 @@ def true_surface(gen, taus, seed, *, ell=60.0, sd0=0.25, sd1=0.12, sdu=0.12, kap
     return H
 
 
-def simulate(gen, seed, *, n_patients=8, n_electrodes=4, n_times=24000, snr=0.1, L=81, surface_seed=None, common_frac=0.0, electrode_shift_sd=0.0, c2_strength=1.0):
+def simulate(gen, seed, *, n_patients=8, n_electrodes=4, n_times=24000, snr=0.1, L=81, surface_seed=None, common_frac=0.0, electrode_shift_sd=0.0, c2_strength=1.0, patient_scale=1.0, c2_mode="all"):
     """Returns taus, truth surface H (len(Z_GRID), L), and per-patient dicts {onsets, z, y (E, n_times)}.
     SNR is PER ELECTRODE.  With independent noise (common_frac = 0) pooling E electrodes that share one TRF multiplies the effective SNR by ~E;
     for realistic many-electrode data use common_frac ~ 0.5 (noise shared by all electrodes of a patient: pooling then gains at most 1/common_frac)
     and electrode_shift_sd ~ 10 ms (each electrode's response is delayed by its own N(0, sd) latency, on top of its random gain)."""
     taus = np.arange(L) * DT
-    H = true_surface(gen, taus, seed if surface_seed is None else surface_seed, c2_strength=c2_strength)
+    H = true_surface(gen, taus, seed if surface_seed is None else surface_seed, c2_strength=c2_strength, c2_mode=c2_mode)
     rng = np.random.default_rng([seed, 7919 + sum(map(ord, gen))])
     patients = []
     for p in range(n_patients):
         w = make_words(n_times, rng)
-        p_scale, p_shift = np.exp(rng.normal(0, 0.15)), rng.normal(0, 8.0)
+        p_scale, p_shift = np.exp(rng.normal(0, 0.15 * patient_scale)), rng.normal(0, 8.0 * patient_scale)   # patient_scale 0 = identical patients (the standard group mTRF is then the TRUE model)
         zi = np.clip(w["z"], Z_GRID[0], Z_GRID[-1])
         # H_z (n_words, L) by linear interpolation in z, then latency offset by interpolation in tau
         j = np.clip(np.searchsorted(Z_GRID, zi) - 1, 0, len(Z_GRID) - 2)

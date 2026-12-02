@@ -95,14 +95,21 @@ def run(a):
     # ---- fit all seven to every simulated dataset
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     n_mean = float(np.mean([len(d["y"]) for d in raw]))
+    done = set()
+    if a.skip_existing and os.path.exists(a.out):                     # the simulation above is seeded, so a restart regenerates the SAME datasets
+        done = {(json.loads(l)["gen"], json.loads(l)["seed"]) for l in open(a.out) if l.strip()}
+        print(f"skipping {len(done)} datasets already in {a.out}", flush=True)
+    nuts_gens = set(a.nuts_gens.split(",")) if a.nuts_gens else None
     for (g, rep) in cells:
+        if (g, rep) in done:
+            continue
         sst = {k: np.array(v) for k, v in acc[(g, rep)].items()}
         row = {"gen": g, "seed": rep, "snr": 0.0, "n_patients": P, "fit_patients": P, "n_electrodes": 1, "common_frac": 0.0, "pool": "sum",
                "electrode_shift_sd": 0.0, "c2_strength": 1.0, "sim_max_times": None, "n_times": int(n_mean), "frac_train": 1.0, "knots": 2,
                "task": a.task, "fitters": {}, "truth": {"taus": TAUS.tolist(), "z": ZS, "h": [h.tolist() for h in gen[g]["h"]]}}
         per = {}
         for m in models:
-            nuts = {"draws": a.draws, "tune": a.tune, "chains": a.chains, "cores": a.chains} if (a.nuts and rep < a.nuts_reps) else None
+            nuts = {"draws": a.draws, "tune": a.tune, "chains": a.chains, "cores": a.chains} if (a.nuts and rep < a.nuts_reps and (nuts_gens is None or g in nuts_gens)) else None
             r = fit(m, sst, TAUS, knots, n_starts=a.starts, seed=rep, maxiter=a.maxiter, nuts=nuts)
             ll, pp = heldout_ll(r, sst); pr, prp = heldout_pearson(r, sst); per[m] = pp
             h = surface(r, TAUS, knots, ZS); lo, hi = surface_band(r, TAUS, knots, ZS)
@@ -123,6 +130,8 @@ def build_parser():
     ap.add_argument("--starts", type=int, default=1); ap.add_argument("--maxiter", type=int, default=150)
     ap.add_argument("--nuts", action="store_true", help="NUTS (R-hat) on the first --nuts-reps repetition of every generator")
     ap.add_argument("--nuts-reps", type=int, default=1)
+    ap.add_argument("--nuts-gens", default="", help="comma list of generators whose datasets get NUTS (default: all). The two C2 fitters need ~1 h each per dataset")
+    ap.add_argument("--skip-existing", action="store_true", help="restart safely: skip (generator, repetition) pairs already written to --out")
     ap.add_argument("--draws", type=int, default=400); ap.add_argument("--tune", type=int, default=400); ap.add_argument("--chains", type=int, default=4)
     ap.add_argument("--out", required=True)
     return ap

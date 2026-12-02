@@ -522,3 +522,64 @@ finished in 0.38 h; failed: none
 machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
 jobs: 7 total, 0 done, 7 pending
 [14:54:55] start rec_e128nuts_mTRF_snr0.1_seed0
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 70 total, 70 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 35 total, 35 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 105 total, 105 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 60 total, 60 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 45 total, 45 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 7 total, 7 done, 0 pending
+finished in 0.00 h; failed: none
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 10 total, 0 done, 10 pending
+[10:24:22] start rec_e128homog_mTRF_snr0.1_seed0
+[10:24:52] start rec_e128homog_mTRF_snr0.1_seed1
+[10:25:22] start rec_e128homog_mTRF_snr0.1_seed2
+[10:25:36] DONE  rec_e128homog_mTRF_snr0.1_seed0  (1.2 min)  finished 1/10  running 2  rough ETA 0.1 h
+[10:25:52] start rec_e128homog_mTRF_snr0.1_seed3
+[10:26:16] DONE  rec_e128homog_mTRF_snr0.1_seed1  (1.4 min)  finished 2/10  running 2  rough ETA 0.1 h
+[10:26:22] start rec_e128homog_mTRF_snr0.1_seed4
+[10:26:54] DONE  rec_e128homog_mTRF_snr0.1_seed2  (1.5 min)  finished 3/10  running 2  rough ETA 0.1 h
+[10:26:54] start rec_e128homog_mTRF_snr0.1_seed5
+[10:27:16] DONE  rec_e128homog_mTRF_snr0.1_seed3  (1.4 min)  finished 4/10  running 2  rough ETA 0.0 h
+[10:27:24] start rec_e128homog_mTRF_snr0.1_seed6
+[10:27:53] DONE  rec_e128homog_mTRF_snr0.1_seed4  (1.5 min)  finished 5/10  running 2  rough ETA 0.0 h
+[10:27:55] start rec_e128homog_mTRF_snr0.1_seed7
+[10:28:23] DONE  rec_e128homog_mTRF_snr0.1_seed5  (1.5 min)  finished 6/10  running 2  rough ETA 0.0 h
+[10:28:25] start rec_e128homog_mTRF_snr0.1_seed8
+[10:28:53] DONE  rec_e128homog_mTRF_snr0.1_seed6  (1.5 min)  finished 7/10  running 2  rough ETA 0.0 h
+[10:28:55] start rec_e128homog_mTRF_snr0.1_seed9
+[10:29:23] DONE  rec_e128homog_mTRF_snr0.1_seed7  (1.5 min)  finished 8/10  running 2  rough ETA 0.0 h
+[10:29:51] DONE  rec_e128homog_mTRF_snr0.1_seed8  (1.4 min)  finished 9/10  running 1  rough ETA 0.0 h
+[10:30:19] DONE  rec_e128homog_mTRF_snr0.1_seed9  (1.4 min)  finished 10/10  running 0  rough ETA 0.0 h
+finished in 0.10 h; failed: none
+done (rerun until pending 0). Figures (E = 128 throughout):
+  python -m mixed_trf plot-recovery --glob 'results/recovery/*.jsonl' --electrodes 128 --out figures/recovery_e128
+  python -m mixed_trf plot-recovery --glob 'results/recovery/*.jsonl' --electrodes 128 --c2_strength 3 --out figures/recovery_e128_c2x3
+machine: 18 cores, 26 GB  |  budget: 6 cores, 19 GB
+jobs: 7 total, 0 done, 7 pending
+[10:30:21] start rec_e128nutsm_mTRF_snr0.1_seed0
+[10:30:25] DONE  rec_e128nutsm_mTRF_snr0.1_seed0  (0.1 min)  finished 1/7  running 0  rough ETA 0.0 h
+[10:30:51] start rec_e128nutsm_A-C1_snr0.1_seed0
+[10:30:55] DONE  rec_e128nutsm_A-C1_snr0.1_seed0  (0.1 min)  finished 2/7  running 0  rough ETA 0.0 h
+[10:31:21] start rec_e128nutsm_A-C2_snr0.1_seed0
+[10:31:25] DONE  rec_e128nutsm_A-C2_snr0.1_seed0  (0.1 min)  finished 3/7  running 0  rough ETA 0.0 h
+[10:31:51] start rec_e128nutsm_BM-C1_snr0.1_seed0
+[10:31:55] DONE  rec_e128nutsm_BM-C1_snr0.1_seed0  (0.1 min)  finished 4/7  running 0  rough ETA 0.0 h
+[10:32:22] start rec_e128nutsm_BM-C2_snr0.1_seed0
+[10:32:26] DONE  rec_e128nutsm_BM-C2_snr0.1_seed0  (0.1 min)  finished 5/7  running 0  rough ETA 0.0 h
+[10:32:52] start rec_e128nutsm_BSE-C1_snr0.1_seed0
+[10:32:56] DONE  rec_e128nutsm_BSE-C1_snr0.1_seed0  (0.1 min)  finished 6/7  running 0  rough ETA 0.0 h
+[10:33:22] start rec_e128nutsm_BSE-C2_snr0.1_seed0
+[10:33:26] DONE  rec_e128nutsm_BSE-C2_snr0.1_seed0  (0.1 min)  finished 7/7  running 0  rough ETA 0.0 h
+finished in 0.05 h; failed: none
